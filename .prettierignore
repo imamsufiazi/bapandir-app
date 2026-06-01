@@ -1,0 +1,19 @@
+# Next.js build output
+.next/
+out/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Cache and logs
+.npm
+*.log
+.eslintcache
+
+# Agents & Workflows
+.agents/
+
+# Supabase
+supabase/.branches/
+supabase/.temp/

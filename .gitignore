@@ -1,0 +1,23 @@
+# Environment variables — JANGAN pernah commit
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Next.js
+.next/
+out/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
