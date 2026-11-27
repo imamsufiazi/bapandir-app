@@ -1,5 +1,4 @@
 import { loadEnvConfig } from "@next/env";
-import path from "path";
 
 // Load environment variables
 loadEnvConfig(process.cwd());

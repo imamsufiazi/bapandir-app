@@ -1,4 +1,5 @@
 import { loadEnvConfig } from "@next/env";
+import type { Vocabulary } from "../types";
 
 // Load environment variables synchronously before importing any other files
 // that evaluate process.env at module level.
@@ -153,7 +154,7 @@ async function main() {
       console.log(`   └─ Received ${generatedVocabs.length} vocabularies from generator.`);
 
       // B. Insert Vocabularies & Link to Lesson
-      const insertedVocabRecords: any[] = [];
+      const insertedVocabRecords: Vocabulary[] = [];
       for (let i = 0; i < generatedVocabs.length; i++) {
         const v = generatedVocabs[i];
         
