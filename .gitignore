@@ -11,6 +11,10 @@ supabase/.temp
 # Next.js
 .next/
 out/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
 
 # Node
 node_modules/
@@ -21,3 +25,9 @@ Thumbs.db
 
 # Misc
 *.log
+
+# Vercel CLI project link
+.vercel
+
+# Local scratch scripts and env backups — may contain secrets
+scratch/
