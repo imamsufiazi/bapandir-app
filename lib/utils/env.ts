@@ -37,9 +37,13 @@ const serverSchema = z.object({
     .int()
     .positive({ message: "HEART_REFILL_MINUTES must be a positive integer" }),
   GCLOUD_TTS_API_KEY: z.string().min(1, { message: "GCLOUD_TTS_API_KEY cannot be empty" }),
-  GOOGLE_CLOUD_PROJECT_ID: z.string().min(1, { message: "GOOGLE_CLOUD_PROJECT_ID cannot be empty" }),
+  GOOGLE_CLOUD_PROJECT_ID: z
+    .string()
+    .min(1, { message: "GOOGLE_CLOUD_PROJECT_ID cannot be empty" }),
   GCLOUD_TTS_VOICE: z.string().min(1, { message: "GCLOUD_TTS_VOICE cannot be empty" }),
-  GCLOUD_TTS_LANGUAGE_CODE: z.string().min(1, { message: "GCLOUD_TTS_LANGUAGE_CODE cannot be empty" }),
+  GCLOUD_TTS_LANGUAGE_CODE: z
+    .string()
+    .min(1, { message: "GCLOUD_TTS_LANGUAGE_CODE cannot be empty" }),
 });
 
 // Consolidated process.env mapping for strict Zod validation

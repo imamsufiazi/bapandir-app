@@ -3,7 +3,10 @@
 import React from "react";
 import { motion } from "motion/react";
 
-export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"> {
+export interface ButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"
+> {
   variant?: "primary" | "secondary" | "success" | "danger" | "outline" | "ghost" | "link";
   size?: "sm" | "md" | "lg";
   isLoading?: boolean;
@@ -37,8 +40,7 @@ export default function Button({
       "bg-white dark:bg-[#1b1511] border-2 border-gray-200 dark:border-amber-950/40 text-gray-700 dark:text-amber-100 hover:bg-gray-50/50 dark:hover:bg-amber-950/10 shadow-[0_2px_0_rgba(0,0,0,0.03)]",
     ghost:
       "bg-transparent text-gray-600 dark:text-amber-200/90 hover:bg-gray-100/50 dark:hover:bg-amber-950/20",
-    link:
-      "bg-transparent p-0 min-h-0 text-[#e5a93b] hover:text-[#b87e1a] dark:text-[#f3c26d] dark:hover:text-[#e5a93b] hover:underline font-semibold shadow-none border-0",
+    link: "bg-transparent p-0 min-h-0 text-[#e5a93b] hover:text-[#b87e1a] dark:text-[#f3c26d] dark:hover:text-[#e5a93b] hover:underline font-semibold shadow-none border-0",
   };
 
   // Sizes ensuring touch target compliance (>= 44px for interaction)
@@ -47,7 +49,6 @@ export default function Button({
     md: "px-5 py-2.5 text-sm min-h-[44px] rounded-xl font-bold tracking-wide",
     lg: "px-6 py-3.5 text-base min-h-[50px] rounded-2xl font-bold tracking-wide",
   };
-
 
   return (
     <motion.button
@@ -68,7 +69,14 @@ export default function Button({
         <span className="flex items-center justify-center gap-2">
           {/* Spinner */}
           <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
             <path
               className="opacity-75"
               fill="currentColor"

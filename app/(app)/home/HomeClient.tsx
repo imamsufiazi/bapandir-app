@@ -17,7 +17,7 @@ export function HomeClient({ coursePath }: HomeClientProps) {
   const displayName = profile?.display_name || profile?.username || "Pengguna";
   const dailyGoal = profile?.learn_goal_xp_daily ?? 30;
   const currentXp = Number(xp?.total_xp ?? 0);
-  
+
   // Calculate daily XP progress (clamp to dailyGoal)
   const dailyProgress = Math.min(dailyGoal, currentXp);
 
@@ -30,7 +30,11 @@ export function HomeClient({ coursePath }: HomeClientProps) {
           <div className="w-9 h-9 rounded-full bg-amber-100 dark:bg-amber-950/30 flex items-center justify-center border border-amber-200/50 dark:border-amber-900/30 shadow-sm overflow-hidden">
             {profile?.avatar_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.avatar_url} alt={displayName} className="w-full h-full object-cover" />
+              <img
+                src={profile.avatar_url}
+                alt={displayName}
+                className="w-full h-full object-cover"
+              />
             ) : (
               <span className="text-sm font-black text-[#e5a93b] dark:text-[#f3c26d] uppercase">
                 {displayName.substring(0, 2)}
@@ -73,10 +77,10 @@ export function HomeClient({ coursePath }: HomeClientProps) {
           </div>
 
           <XPBar current={dailyProgress} total={dailyGoal} variant="xp" showLabel={false} />
-          
+
           <p className="text-[11px] font-medium text-gray-400 dark:text-gray-500 mt-2 text-center">
-            {dailyProgress >= dailyGoal 
-              ? "Hebat! Anda telah mencapai target belajar hari ini." 
+            {dailyProgress >= dailyGoal
+              ? "Hebat! Anda telah mencapai target belajar hari ini."
               : `Dapatkan ${dailyGoal - dailyProgress} XP lagi untuk menyelesaikan target hari ini.`}
           </p>
         </section>
@@ -90,7 +94,7 @@ export function HomeClient({ coursePath }: HomeClientProps) {
               Peta Level Belajar
             </h2>
           </div>
-          
+
           <div className="w-full bg-white dark:bg-[#1b1511] border border-gray-100 dark:border-amber-950/20 rounded-3xl p-1 shadow-sm overflow-hidden">
             <LevelPath units={coursePath} />
           </div>

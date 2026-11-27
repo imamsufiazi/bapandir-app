@@ -22,7 +22,9 @@ async function main() {
     return;
   }
 
-  console.log(`ℹ️ [Updater] Found ${questions?.length || 0} multiple_choice questions without audio.`);
+  console.log(
+    `ℹ️ [Updater] Found ${questions?.length || 0} multiple_choice questions without audio.`,
+  );
 
   if (!questions || questions.length === 0) {
     console.log("✅ [Updater] No questions need updating.");
@@ -56,13 +58,17 @@ async function main() {
       if (uError) {
         console.error(`❌ [Updater] Error linking audio to question ${q.id}:`, uError.message);
       } else {
-        console.log(`   ├─ Linked audio_id ${audioAsset.id} to question ${q.id} (vocab_id: ${q.vocab_id})`);
+        console.log(
+          `   ├─ Linked audio_id ${audioAsset.id} to question ${q.id} (vocab_id: ${q.vocab_id})`,
+        );
         updatedCount++;
       }
     }
   }
 
-  console.log(`🎉 [Updater] Successfully linked audio to ${updatedCount} multiple_choice questions!`);
+  console.log(
+    `🎉 [Updater] Successfully linked audio to ${updatedCount} multiple_choice questions!`,
+  );
 }
 
 main().catch((err) => {

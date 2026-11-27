@@ -123,13 +123,12 @@ const QUESTION_RESPONSE_SCHEMA = {
   required: ["questions"],
 };
 
-
 /**
  * Generates mock Banjar vocabulary items for testing purposes.
  */
 function getMockVocabulary(topic: string, count: number): VocabGenerationResponse {
   const lowercaseTopic = topic.toLowerCase();
-  
+
   const mockGreetings = [
     {
       banjar: "Kayapa habar?",
@@ -171,7 +170,8 @@ function getMockVocabulary(topic: string, count: number): VocabGenerationRespons
       example_indonesian: "Saya mau pergi sekolah.",
       dialect: "unknown" as const,
       pos: "Pronomina",
-      cultural_note: "Kata ganti orang pertama tunggal yang sopan, digunakan kepada orang yang lebih tua atau dihormati.",
+      cultural_note:
+        "Kata ganti orang pertama tunggal yang sopan, digunakan kepada orang yang lebih tua atau dihormati.",
       ai_confidence: 1.0,
       ai_notes: "Kosakata otentik mock.",
     },
@@ -185,7 +185,7 @@ function getMockVocabulary(topic: string, count: number): VocabGenerationRespons
       cultural_note: "Kata ganti orang kedua tunggal yang sopan.",
       ai_confidence: 1.0,
       ai_notes: "Kosakata otentik mock.",
-    }
+    },
   ];
 
   const mockFamily = [
@@ -243,7 +243,7 @@ function getMockVocabulary(topic: string, count: number): VocabGenerationRespons
       cultural_note: "Panggilan untuk kakak laki-laki atau perempuan.",
       ai_confidence: 1.0,
       ai_notes: "Kosakata otentik mock.",
-    }
+    },
   ];
 
   let sourcePool = mockGreetings;
@@ -253,7 +253,7 @@ function getMockVocabulary(topic: string, count: number): VocabGenerationRespons
 
   // Slice based on count
   const resultVocabs = sourcePool.slice(0, count);
-  
+
   // If count is greater than the pool, repeat or pad
   while (resultVocabs.length < count) {
     resultVocabs.push({
@@ -287,7 +287,9 @@ export async function generateVocabulary(
   console.log(`[Gemini AI] generateVocabulary called: topic="${topic}", count=${count}`);
 
   if (!env.GEMINI_API_KEY || env.GEMINI_API_KEY.includes("Dummy") || env.GEMINI_API_KEY === "") {
-    console.warn("⚠️ [Gemini AI] Dummy GEMINI_API_KEY detected. Returning high-quality mock Banjar vocabulary.");
+    console.warn(
+      "⚠️ [Gemini AI] Dummy GEMINI_API_KEY detected. Returning high-quality mock Banjar vocabulary.",
+    );
     return getMockVocabulary(topic, count);
   }
 
@@ -314,7 +316,10 @@ export async function generateVocabulary(
     // Pembersihan pembungkus markdown ```json seandainya model masih mengeluarkannya
     responseText = responseText.trim();
     if (responseText.startsWith("```")) {
-      responseText = responseText.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+      responseText = responseText
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/```$/, "")
+        .trim();
     }
 
     const parsedJson = JSON.parse(responseText);
@@ -323,7 +328,7 @@ export async function generateVocabulary(
     if (!parsedResult.success) {
       console.error(
         "❌ Zod validation failed for generated vocabulary:",
-        parsedResult.error.format()
+        parsedResult.error.format(),
       );
       throw new Error(`Invalid vocabulary output format: ${parsedResult.error.message}`);
     }
@@ -332,14 +337,16 @@ export async function generateVocabulary(
     const usage = response.usageMetadata;
     if (usage) {
       console.log(
-        `[Gemini AI] Token usage for generateVocabulary - Prompt: ${usage.promptTokenCount}, Candidates: ${usage.candidatesTokenCount}, Total: ${usage.totalTokenCount}`
+        `[Gemini AI] Token usage for generateVocabulary - Prompt: ${usage.promptTokenCount}, Candidates: ${usage.candidatesTokenCount}, Total: ${usage.totalTokenCount}`,
       );
     }
 
     return parsedResult.data;
   } catch (error) {
     console.error("❌ Error in generateVocabulary calling Gemini API:", error);
-    console.warn("⚠️ Falling back to high-quality mock Banjar vocabulary due to Gemini API failure.");
+    console.warn(
+      "⚠️ Falling back to high-quality mock Banjar vocabulary due to Gemini API failure.",
+    );
     return getMockVocabulary(topic, count);
   }
 }
@@ -348,7 +355,9 @@ export async function generateVocabulary(
  * Generates mock Banjar questions for testing purposes when Gemini API key is missing or invalid.
  */
 function getMockQuestions(vocabList: string[], count: number): QuestionGenerationResponse {
-  console.log(`[Mock AI] getMockQuestions called with ${vocabList.length} vocabs, target count=${count}`);
+  console.log(
+    `[Mock AI] getMockQuestions called with ${vocabList.length} vocabs, target count=${count}`,
+  );
 
   const mockDict = new Map<string, { indonesian: string; type: string }>([
     ["kayapa habar?", { indonesian: "Bagaimana kabar?", type: "Frasa" }],
@@ -365,8 +374,9 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
   ]);
 
   // normalize input list
-  const activeVocabs = vocabList.length > 0 ? vocabList : ["Ulun", "Pian", "Abah", "Uma", "Salamat pagi"];
-  const normalizedVocabs = activeVocabs.map(v => v.trim());
+  const activeVocabs =
+    vocabList.length > 0 ? vocabList : ["Ulun", "Pian", "Abah", "Uma", "Salamat pagi"];
+  const normalizedVocabs = activeVocabs.map((v) => v.trim());
 
   const questions: QuestionAiInput[] = [];
 
@@ -376,7 +386,10 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
     const targetVocab = normalizedVocabs[targetIndex];
     const targetVocabLower = targetVocab.toLowerCase().replace(/[?.!]/g, "");
 
-    const dictEntry = mockDict.get(targetVocabLower) || { indonesian: `Terjemahan ${targetVocab}`, type: "Nomina" };
+    const dictEntry = mockDict.get(targetVocabLower) || {
+      indonesian: `Terjemahan ${targetVocab}`,
+      type: "Nomina",
+    };
 
     // Determine type: alternate between multiple_choice and listen_choose
     const isMultipleChoice = i % 2 === 0;
@@ -394,7 +407,9 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
         const otherVocab = normalizedVocabs[idx];
         if (otherVocab !== targetVocab) {
           const otherVocabLower = otherVocab.toLowerCase().replace(/[?.!]/g, "");
-          const otherEntry = mockDict.get(otherVocabLower) || { indonesian: `Terjemahan ${otherVocab}` };
+          const otherEntry = mockDict.get(otherVocabLower) || {
+            indonesian: `Terjemahan ${otherVocab}`,
+          };
           if (!distractors.includes(otherEntry.indonesian)) {
             distractors.push(otherEntry.indonesian);
           }
@@ -416,7 +431,7 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
       // Build answer options
       const options = [
         { label: correctAns, is_correct: true },
-        ...distractors.map(d => ({ label: d, is_correct: false }))
+        ...distractors.map((d) => ({ label: d, is_correct: false })),
       ];
 
       // Shuffle options deterministically
@@ -452,9 +467,10 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
       while (distractors.length < 3) {
         const pad = defaultDistractors[padIdx % defaultDistractors.length];
         // match case of targetVocab
-        const formattedPad = targetVocab[0] === targetVocab[0].toUpperCase()
-          ? pad[0].toUpperCase() + pad.slice(1)
-          : pad;
+        const formattedPad =
+          targetVocab[0] === targetVocab[0].toUpperCase()
+            ? pad[0].toUpperCase() + pad.slice(1)
+            : pad;
         if (formattedPad !== correctAns && !distractors.includes(formattedPad)) {
           distractors.push(formattedPad);
         }
@@ -463,7 +479,7 @@ function getMockQuestions(vocabList: string[], count: number): QuestionGeneratio
 
       const options = [
         { label: correctAns, is_correct: true },
-        ...distractors.map(d => ({ label: d, is_correct: false }))
+        ...distractors.map((d) => ({ label: d, is_correct: false })),
       ];
 
       const shuffledOptions = options.sort(() => (questions.length % 2 === 0 ? 1 : -1));
@@ -503,7 +519,9 @@ export async function generateQuestions(
   }
 
   if (!env.GEMINI_API_KEY || env.GEMINI_API_KEY.includes("Dummy") || env.GEMINI_API_KEY === "") {
-    console.warn("⚠️ [Gemini AI] Dummy GEMINI_API_KEY detected. Returning high-quality mock Banjar questions.");
+    console.warn(
+      "⚠️ [Gemini AI] Dummy GEMINI_API_KEY detected. Returning high-quality mock Banjar questions.",
+    );
     return getMockQuestions(vocabList, count);
   }
 
@@ -530,7 +548,10 @@ Semua soal (pertanyaan) dan pilihan jawaban (baik yang benar maupun pengganggu/d
 
     responseText = responseText.trim();
     if (responseText.startsWith("```")) {
-      responseText = responseText.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+      responseText = responseText
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/```$/, "")
+        .trim();
     }
 
     const parsedJson = JSON.parse(responseText);
@@ -539,27 +560,33 @@ Semua soal (pertanyaan) dan pilihan jawaban (baik yang benar maupun pengganggu/d
     if (!parsedResult.success) {
       console.error(
         "❌ Zod validation failed for generated questions:",
-        parsedResult.error.format()
+        parsedResult.error.format(),
       );
       throw new Error(`Invalid questions output format: ${parsedResult.error.message}`);
     }
 
     // Additional safety guardrails: verify correct answer corresponds to exactly one option with is_correct: true
     for (const q of parsedResult.data.questions) {
-      const correctOpts = q.answer_options.filter(opt => opt.is_correct);
+      const correctOpts = q.answer_options.filter((opt) => opt.is_correct);
       if (correctOpts.length !== 1) {
-        throw new Error(`Question validation failed: exactly one option must be correct. Found ${correctOpts.length}`);
+        throw new Error(
+          `Question validation failed: exactly one option must be correct. Found ${correctOpts.length}`,
+        );
       }
-      const matchingOpt = q.answer_options.find(opt => opt.label === q.correct_answer && opt.is_correct);
+      const matchingOpt = q.answer_options.find(
+        (opt) => opt.label === q.correct_answer && opt.is_correct,
+      );
       if (!matchingOpt) {
-        throw new Error(`Question validation failed: correct_answer '${q.correct_answer}' must match a valid option label with is_correct: true`);
+        throw new Error(
+          `Question validation failed: correct_answer '${q.correct_answer}' must match a valid option label with is_correct: true`,
+        );
       }
     }
 
     const usage = response.usageMetadata;
     if (usage) {
       console.log(
-        `[Gemini AI] Token usage for generateQuestions - Prompt: ${usage.promptTokenCount}, Candidates: ${usage.candidatesTokenCount}, Total: ${usage.totalTokenCount}`
+        `[Gemini AI] Token usage for generateQuestions - Prompt: ${usage.promptTokenCount}, Candidates: ${usage.candidatesTokenCount}, Total: ${usage.totalTokenCount}`,
       );
     }
 
@@ -630,10 +657,14 @@ export function pcmToWav(pcmBuffer: Buffer, sampleRate: number = 24000): Buffer 
  * - If vocabId is a UUID: behaves as an orchestrator, returns audioAssetId (string UUID).
  * - If called with raw text: returns audio Buffer directly.
  */
-export async function generateTTS(vocabId: `${string}-${string}-${string}-${string}-${string}`): Promise<string>;
+export async function generateTTS(
+  vocabId: `${string}-${string}-${string}-${string}-${string}`,
+): Promise<string>;
 export async function generateTTS(text: string): Promise<Buffer>;
 export async function generateTTS(vocabIdOrText: string): Promise<string | Buffer> {
-  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(vocabIdOrText);
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    vocabIdOrText,
+  );
 
   if (isUuid) {
     const vocabId = vocabIdOrText;
@@ -644,10 +675,10 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
     try {
       // Langkah 1 — CACHING
       const existing = await supabaseServiceRole
-        .from('audio_assets')
-        .select('id')
-        .eq('vocab_id', vocabId)
-        .eq('source', 'ai_tts')
+        .from("audio_assets")
+        .select("id")
+        .eq("vocab_id", vocabId)
+        .eq("source", "ai_tts")
         .maybeSingle();
 
       if (existing.data) {
@@ -661,50 +692,58 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
       startOfUtcDay.setUTCHours(0, 0, 0, 0);
 
       const { count, error: budgetError } = await supabaseServiceRole
-        .from('audio_assets')
-        .select('*', { count: 'exact', head: true })
-        .eq('source', 'ai_tts')
-        .gte('created_at', startOfUtcDay.toISOString());
+        .from("audio_assets")
+        .select("*", { count: "exact", head: true })
+        .eq("source", "ai_tts")
+        .gte("created_at", startOfUtcDay.toISOString());
 
       if (budgetError) {
         console.error(`❌ [Cloud TTS] Gagal memeriksa budget limit: ${budgetError.message}`);
       } else if (count !== null && count >= limit) {
-        const limitError = new Error(`❌ [Cloud TTS] Budget harian terlampaui. Limit: ${limit}, Terpakai hari ini: ${count}`);
+        const limitError = new Error(
+          `❌ [Cloud TTS] Budget harian terlampaui. Limit: ${limit}, Terpakai hari ini: ${count}`,
+        );
         console.warn(limitError.message);
         throw limitError;
       }
 
       // Langkah 3 — Ambil teks Banjar dari DB
       const { data: vocab, error: vocabFetchError } = await supabaseServiceRole
-        .from('vocabulary')
-        .select('banjar')
-        .eq('id', vocabId)
+        .from("vocabulary")
+        .select("banjar")
+        .eq("id", vocabId)
         .single();
 
       if (vocabFetchError || !vocab) {
-        throw new Error(`[Cloud TTS] Vocab tidak ditemukan: ${vocabId}. Error: ${vocabFetchError?.message || 'unknown'}`);
+        throw new Error(
+          `[Cloud TTS] Vocab tidak ditemukan: ${vocabId}. Error: ${vocabFetchError?.message || "unknown"}`,
+        );
       }
       const textToSynthesize = vocab.banjar;
 
       // Langkah 4 — Panggil Google Cloud TTS via REST
-      if (!env.GCLOUD_TTS_API_KEY || env.GCLOUD_TTS_API_KEY.includes("Dummy") || env.GCLOUD_TTS_API_KEY === "") {
+      if (
+        !env.GCLOUD_TTS_API_KEY ||
+        env.GCLOUD_TTS_API_KEY.includes("Dummy") ||
+        env.GCLOUD_TTS_API_KEY === ""
+      ) {
         throw new Error("[Cloud TTS] API Key kosong atau dummy");
       }
 
       const ttsEndpoint = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${env.GCLOUD_TTS_API_KEY}`;
       const response = await fetch(ttsEndpoint, {
-        method: 'POST',
+        method: "POST",
         headers: { ["Content-Type"]: "application/json" },
         body: JSON.stringify({
           input: { text: textToSynthesize },
           voice: {
-            languageCode: env.GCLOUD_TTS_LANGUAGE_CODE ?? 'id-ID',
+            languageCode: env.GCLOUD_TTS_LANGUAGE_CODE ?? "id-ID",
             // Voice Indonesia (id-ID) digunakan karena belum ada dukungan bahasa Banjar di GCloud TTS.
             // Hal ini menyebabkan status validasinya harus tetap 'ai_generated' untuk transparansi ke pengguna.
-            name: env.GCLOUD_TTS_VOICE ?? 'id-ID-Wavenet-B',
+            name: env.GCLOUD_TTS_VOICE ?? "id-ID-Wavenet-B",
           },
           audioConfig: {
-            audioEncoding: 'MP3',
+            audioEncoding: "MP3",
           },
         }),
       });
@@ -714,17 +753,17 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
         throw new Error(`[Cloud TTS] API error ${response.status}: ${errBody}`);
       }
 
-      const { audioContent } = await response.json() as { audioContent: string };
-      const audioBuffer = Buffer.from(audioContent, 'base64');
+      const { audioContent } = (await response.json()) as { audioContent: string };
+      const audioBuffer = Buffer.from(audioContent, "base64");
 
       // Langkah 5 — Upload ke Supabase Storage
-      const bucket = env.SUPABASE_AUDIO_BUCKET ?? 'audio';
+      const bucket = env.SUPABASE_AUDIO_BUCKET ?? "audio";
       const storagePath = `tts/${vocabId}.mp3`;
 
       const { error: uploadError } = await supabaseServiceRole.storage
         .from(bucket)
         .upload(storagePath, audioBuffer, {
-          contentType: 'audio/mpeg',
+          contentType: "audio/mpeg",
           upsert: true,
         });
 
@@ -732,26 +771,28 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
 
       // Langkah 6 — INSERT ke audio_assets
       const { data: audioAsset, error: insertError } = await supabaseServiceRole
-        .from('audio_assets')
+        .from("audio_assets")
         .insert({
           vocab_id: vocabId,
           storage_path: storagePath,
-          source: 'ai_tts',
-          ai_model: 'google-cloud-tts',
-          voice_id: env.GCLOUD_TTS_VOICE ?? 'id-ID-Wavenet-B',
+          source: "ai_tts",
+          ai_model: "google-cloud-tts",
+          voice_id: env.GCLOUD_TTS_VOICE ?? "id-ID-Wavenet-B",
           // WAJIB: Voice ini adalah Indonesia, bukan Banjar.
           // validation_status harus 'ai_generated' untuk transparansi ke pengguna.
-          validation_status: 'ai_generated',
+          validation_status: "ai_generated",
           duration_ms: null,
         })
-        .select('id')
+        .select("id")
         .single();
 
-      if (insertError) throw new Error(`[Cloud TTS] Insert audio_assets gagal: ${insertError.message}`);
+      if (insertError)
+        throw new Error(`[Cloud TTS] Insert audio_assets gagal: ${insertError.message}`);
 
-      console.log(`✅ [Cloud TTS] Audio berhasil dibuat: vocabId=${vocabId}, assetId=${audioAsset.id}`);
+      console.log(
+        `✅ [Cloud TTS] Audio berhasil dibuat: vocabId=${vocabId}, assetId=${audioAsset.id}`,
+      );
       return audioAsset.id;
-
     } catch (error) {
       console.error(`❌ [Cloud TTS] Error in generateTTS orchestrator:`, error);
 
@@ -761,26 +802,24 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
       const fallbackBuffer = pcmToWav(silentPcm, 24000);
 
       try {
-        const bucket = env.SUPABASE_AUDIO_BUCKET ?? 'audio';
-        await supabaseServiceRole.storage
-          .from(bucket)
-          .upload(fallbackStoragePath, fallbackBuffer, {
-            contentType: 'audio/wav',
-            upsert: true,
-          });
+        const bucket = env.SUPABASE_AUDIO_BUCKET ?? "audio";
+        await supabaseServiceRole.storage.from(bucket).upload(fallbackStoragePath, fallbackBuffer, {
+          contentType: "audio/wav",
+          upsert: true,
+        });
 
         const { data: audioAsset, error: insertError } = await supabaseServiceRole
-          .from('audio_assets')
+          .from("audio_assets")
           .insert({
             vocab_id: vocabId,
             storage_path: fallbackStoragePath,
-            source: 'ai_tts',
-            ai_model: 'fallback-silent',
-            voice_id: 'silent-wav',
-            validation_status: 'ai_generated',
+            source: "ai_tts",
+            ai_model: "fallback-silent",
+            voice_id: "silent-wav",
+            validation_status: "ai_generated",
             duration_ms: null,
           })
-          .select('id')
+          .select("id")
           .single();
 
         if (insertError) throw insertError;
@@ -795,7 +834,11 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
     const text = vocabIdOrText;
     console.log(`[Cloud TTS Direct] Synthesizing text: "${text}"`);
 
-    if (!env.GCLOUD_TTS_API_KEY || env.GCLOUD_TTS_API_KEY.includes("Dummy") || env.GCLOUD_TTS_API_KEY === "") {
+    if (
+      !env.GCLOUD_TTS_API_KEY ||
+      env.GCLOUD_TTS_API_KEY.includes("Dummy") ||
+      env.GCLOUD_TTS_API_KEY === ""
+    ) {
       console.warn("⚠️ [Cloud TTS] Dummy or missing API key. Returning mock silent WAV.");
       const silentPcm = Buffer.alloc(48000);
       return pcmToWav(silentPcm, 24000);
@@ -804,16 +847,16 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
     try {
       const ttsEndpoint = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${env.GCLOUD_TTS_API_KEY}`;
       const response = await fetch(ttsEndpoint, {
-        method: 'POST',
+        method: "POST",
         headers: { ["Content-Type"]: "application/json" },
         body: JSON.stringify({
           input: { text: text },
           voice: {
-            languageCode: env.GCLOUD_TTS_LANGUAGE_CODE ?? 'id-ID',
-            name: env.GCLOUD_TTS_VOICE ?? 'id-ID-Wavenet-B',
+            languageCode: env.GCLOUD_TTS_LANGUAGE_CODE ?? "id-ID",
+            name: env.GCLOUD_TTS_VOICE ?? "id-ID-Wavenet-B",
           },
           audioConfig: {
-            audioEncoding: 'LINEAR16',
+            audioEncoding: "LINEAR16",
           },
         }),
       });
@@ -822,14 +865,15 @@ export async function generateTTS(vocabIdOrText: string): Promise<string | Buffe
         throw new Error(`[Cloud TTS Direct] API error ${response.status}`);
       }
 
-      const { audioContent } = await response.json() as { audioContent: string };
-      return Buffer.from(audioContent, 'base64');
+      const { audioContent } = (await response.json()) as { audioContent: string };
+      return Buffer.from(audioContent, "base64");
     } catch (err) {
-      console.error("❌ [Cloud TTS Direct] Direct synthesis failed, returning silent WAV fallback:", err);
+      console.error(
+        "❌ [Cloud TTS Direct] Direct synthesis failed, returning silent WAV fallback:",
+        err,
+      );
       const silentPcm = Buffer.alloc(48000);
       return pcmToWav(silentPcm, 24000);
     }
   }
 }
-
-

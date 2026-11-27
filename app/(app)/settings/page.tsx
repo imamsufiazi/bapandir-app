@@ -13,16 +13,14 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-gray-50/50 dark:bg-[#1b1511]/40 pb-16 transition-colors duration-300">
       {/* Header */}
       <div className="sticky top-0 bg-white/80 dark:bg-[#1b1511]/80 backdrop-blur-md border-b border-gray-100 dark:border-amber-950/20 py-4 px-4 flex items-center gap-4 z-20">
-        <Link 
-          href="/profile" 
+        <Link
+          href="/profile"
           className="p-2 hover:bg-gray-100 dark:hover:bg-amber-950/20 text-gray-500 dark:text-gray-400 rounded-full transition-colors active:scale-95 cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5 stroke-[2.25]" />
         </Link>
         <div>
-          <h1 className="text-base font-black text-gray-900 dark:text-amber-50">
-            Pengaturan
-          </h1>
+          <h1 className="text-base font-black text-gray-900 dark:text-amber-50">Pengaturan</h1>
           <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
             Sesuaikan Preferensi Belajar
           </p>
@@ -35,11 +33,12 @@ export default function SettingsPage() {
           <h3 className="text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest pl-1">
             Tampilan Aplikasi
           </h3>
-          
+
           <Card className="overflow-hidden">
             <CardContent className="p-4 space-y-4">
               <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
-                Pilih tema tampilan yang paling nyaman untuk mata Anda saat mempelajari bahasa Banjar.
+                Pilih tema tampilan yang paling nyaman untuk mata Anda saat mempelajari bahasa
+                Banjar.
               </p>
 
               <div className="grid grid-cols-2 gap-3">
@@ -53,9 +52,13 @@ export default function SettingsPage() {
                       : "border-gray-100 dark:border-amber-950/10 hover:border-gray-200 dark:hover:border-amber-900/20 text-gray-400 dark:text-gray-500"
                   }`}
                 >
-                  <div className={`p-3 rounded-full mb-3 transition-colors ${
-                    theme === "light" ? "bg-amber-100/50 text-[#e5a93b]" : "bg-gray-100 dark:bg-amber-950/20 text-gray-400"
-                  }`}>
+                  <div
+                    className={`p-3 rounded-full mb-3 transition-colors ${
+                      theme === "light"
+                        ? "bg-amber-100/50 text-[#e5a93b]"
+                        : "bg-gray-100 dark:bg-amber-950/20 text-gray-400"
+                    }`}
+                  >
                     <Sun className="w-6 h-6 stroke-[2]" />
                   </div>
                   <span className="text-xs font-black tracking-wide">Mode Siang</span>
@@ -72,9 +75,13 @@ export default function SettingsPage() {
                       : "border-gray-100 dark:border-amber-950/10 hover:border-gray-200 dark:hover:border-amber-900/20 text-gray-400 dark:text-gray-500"
                   }`}
                 >
-                  <div className={`p-3 rounded-full mb-3 transition-colors ${
-                    theme === "dark" ? "bg-amber-900/40 text-[#f3c26d]" : "bg-gray-100 dark:bg-amber-950/20 text-gray-400"
-                  }`}>
+                  <div
+                    className={`p-3 rounded-full mb-3 transition-colors ${
+                      theme === "dark"
+                        ? "bg-amber-900/40 text-[#f3c26d]"
+                        : "bg-gray-100 dark:bg-amber-950/20 text-gray-400"
+                    }`}
+                  >
                     <Moon className="w-6 h-6 stroke-[2]" />
                   </div>
                   <span className="text-xs font-black tracking-wide">Mode Malam</span>
@@ -99,8 +106,12 @@ export default function SettingsPage() {
                     <Volume2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">Efek Suara</h4>
-                    <p className="text-[10px] text-gray-400 dark:text-gray-500">Putar suara saat menjawab benar/salah</p>
+                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">
+                      Efek Suara
+                    </h4>
+                    <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                      Putar suara saat menjawab benar/salah
+                    </p>
                   </div>
                 </div>
                 <div className="w-10 h-6 bg-emerald-500 dark:bg-emerald-600 rounded-full p-1 flex items-center justify-end shadow-inner cursor-pointer">
@@ -114,8 +125,12 @@ export default function SettingsPage() {
                     <HelpCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">Pelafalan Otomatis</h4>
-                    <p className="text-[10px] text-gray-400 dark:text-gray-500">Putar audio pelafalan otomatis saat soal muncul</p>
+                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">
+                      Pelafalan Otomatis
+                    </h4>
+                    <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                      Putar audio pelafalan otomatis saat soal muncul
+                    </p>
                   </div>
                 </div>
                 <div className="w-10 h-6 bg-emerald-500 dark:bg-emerald-600 rounded-full p-1 flex items-center justify-end shadow-inner cursor-pointer">
@@ -140,8 +155,12 @@ export default function SettingsPage() {
                     <Shield className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">Kebijakan Privasi</h4>
-                    <p className="text-[10px] text-gray-400 dark:text-gray-500">Lihat bagaimana data Anda dilindungi</p>
+                    <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">
+                      Kebijakan Privasi
+                    </h4>
+                    <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                      Lihat bagaimana data Anda dilindungi
+                    </p>
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-gray-400" />
@@ -149,8 +168,12 @@ export default function SettingsPage() {
 
               <div className="flex items-center justify-between p-4 text-left">
                 <div>
-                  <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">Bapandir v1.0.0 (MVP)</h4>
-                  <p className="text-[10px] text-gray-400 dark:text-gray-500">Bangga melestarikan bahasa Banjar</p>
+                  <h4 className="text-xs font-bold text-gray-800 dark:text-amber-50">
+                    Bapandir v1.0.0 (MVP)
+                  </h4>
+                  <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                    Bangga melestarikan bahasa Banjar
+                  </p>
                 </div>
                 <span className="text-[10px] font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/20 px-2 py-0.5 rounded-md border border-amber-200/20">
                   MVP Rilis

@@ -60,13 +60,13 @@ export default function FlagContentButton({
       }
     } catch (error) {
       console.error("Gagal mengirim laporan:", error);
-      const errMsg = error instanceof Error ? error.message : "Gagal mengirim laporan. Silakan coba lagi.";
+      const errMsg =
+        error instanceof Error ? error.message : "Gagal mengirim laporan. Silakan coba lagi.";
       setErrorMessage(errMsg);
     } finally {
       setIsSubmitting(false);
     }
   };
-
 
   const buttonClass = showText
     ? "flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-sasirangan-red hover:bg-red-50 dark:hover:bg-red-950/20 border border-gray-200 dark:border-amber-950/20 rounded-full transition-all duration-200 active:scale-95 shadow-sm hover:shadow cursor-pointer select-none"
@@ -83,15 +83,15 @@ export default function FlagContentButton({
         <Flag className="w-3.5 h-3.5 shrink-0" />
         {showText && <span>Laporkan</span>}
       </button>
- 
+
       {mounted && isOpen && typeof document !== "undefined"
         ? createPortal(
             <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
               {/* Modal Backdrop overlay click to close */}
               <div className="absolute inset-0 cursor-default" onClick={() => setIsOpen(false)} />
-              
+
               {/* Modal Content Card */}
-              <div 
+              <div
                 className="relative w-full max-w-[320px] p-5 bg-white dark:bg-[#1a1411] border border-gray-100 dark:border-amber-950/30 rounded-2xl shadow-2xl z-10 animate-in zoom-in-95 duration-200 text-left"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -114,7 +114,8 @@ export default function FlagContentButton({
                       <span>Laporkan Kesalahan Konten</span>
                     </h4>
                     <p className="text-[10px] text-gray-500 dark:text-gray-400 leading-normal">
-                      Bantu penutur asli memverifikasi konten ini dengan menjelaskan bagian yang keliru (contoh: dialek, ejaan, atau pilihan kata).
+                      Bantu penutur asli memverifikasi konten ini dengan menjelaskan bagian yang
+                      keliru (contoh: dialek, ejaan, atau pilihan kata).
                     </p>
                     {errorMessage && (
                       <div className="flex items-center gap-1.5 p-2.5 bg-red-50 dark:bg-red-950/20 text-sasirangan-red border border-red-150 dark:border-red-900/30 rounded-xl text-[10px] font-semibold leading-normal">
@@ -151,7 +152,7 @@ export default function FlagContentButton({
                 )}
               </div>
             </div>,
-            document.body
+            document.body,
           )
         : null}
     </div>

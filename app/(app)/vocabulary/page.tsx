@@ -11,14 +11,16 @@ export default async function VocabularyPage() {
   // Fetch vocabulary and their associated audio assets in a single query
   const { data, error } = await supabase
     .from("vocabulary")
-    .select(`
+    .select(
+      `
       *,
       audio_assets (
         id,
         storage_path,
         validation_status
       )
-    `)
+    `,
+    )
     .neq("validation_status", "rejected")
     .order("created_at", { ascending: false });
 
@@ -36,7 +38,7 @@ export default async function VocabularyPage() {
   })[];
 
   // Deduplicate rawData by word_id (Banjar word) to prevent displaying duplicates
-  const uniqueVocabs = new Map<string, typeof rawData[0]>();
+  const uniqueVocabs = new Map<string, (typeof rawData)[0]>();
   rawData.forEach((vocab) => {
     if (!vocab.banjar) return;
     const key = vocab.banjar.toLowerCase().trim();
@@ -49,13 +51,13 @@ export default async function VocabularyPage() {
   // Pre-fetch signed URLs for vocabulary audio assets concurrently on the server
   const vocabList = await Promise.all(
     deduplicatedData.map(async (vocab) => {
-      const audioAsset = vocab.audio_assets && vocab.audio_assets.length > 0 ? vocab.audio_assets[0] : null;
+      const audioAsset =
+        vocab.audio_assets && vocab.audio_assets.length > 0 ? vocab.audio_assets[0] : null;
       let audioUrl: string | null = null;
 
       if (audioAsset) {
         try {
-          const { data: signedData, error: signedError } = await supabase
-            .storage
+          const { data: signedData, error: signedError } = await supabase.storage
             .from(env.SUPABASE_AUDIO_BUCKET)
             .createSignedUrl(audioAsset.storage_path, env.SIGNED_URL_TTL_SECONDS);
 
@@ -70,9 +72,11 @@ export default async function VocabularyPage() {
       return {
         ...vocab,
         audio_url: audioUrl,
-        audio_validation_status: audioAsset ? (audioAsset.validation_status as ValidationStatus) : null,
+        audio_validation_status: audioAsset
+          ? (audioAsset.validation_status as ValidationStatus)
+          : null,
       };
-    })
+    }),
   );
 
   return (
@@ -84,7 +88,8 @@ export default async function VocabularyPage() {
           <span>Kamus Kosakata Banjar</span>
         </h1>
         <p className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 max-w-xl leading-relaxed">
-          Pelajari kosakata bahasa Banjar lengkap dengan transparansi status validasi kecerdasan buatan (Gemini AI) dan penutur asli.
+          Pelajari kosakata bahasa Banjar lengkap dengan transparansi status validasi kecerdasan
+          buatan (Gemini AI) dan penutur asli.
         </p>
       </div>
 

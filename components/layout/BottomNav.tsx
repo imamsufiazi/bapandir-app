@@ -35,20 +35,24 @@ export default function BottomNav() {
             aria-current={isActive ? "page" : undefined}
           >
             {/* Nav Icon wrapper with scale animation */}
-            <div className={`relative flex items-center justify-center w-10 h-8 rounded-xl transition-all duration-300 ${
-              isActive 
-                ? "text-[#e5a93b] scale-110 dark:text-[#f3c26d]" 
-                : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-amber-100 active:scale-95"
-            }`}>
+            <div
+              className={`relative flex items-center justify-center w-10 h-8 rounded-xl transition-all duration-300 ${
+                isActive
+                  ? "text-[#e5a93b] scale-110 dark:text-[#f3c26d]"
+                  : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-amber-100 active:scale-95"
+              }`}
+            >
               <Icon className="w-[22px] h-[22px] stroke-[2.25]" />
             </div>
-            
+
             {/* Label */}
-            <span className={`text-[10px] font-medium tracking-wide mt-0.5 transition-colors duration-300 ${
-              isActive 
-                ? "text-[#e5a93b] dark:text-[#f3c26d] font-bold" 
-                : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300"
-            }`}>
+            <span
+              className={`text-[10px] font-medium tracking-wide mt-0.5 transition-colors duration-300 ${
+                isActive
+                  ? "text-[#e5a93b] dark:text-[#f3c26d] font-bold"
+                  : "text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300"
+              }`}
+            >
               {item.label}
             </span>
           </Link>

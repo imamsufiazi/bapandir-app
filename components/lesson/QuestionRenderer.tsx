@@ -14,7 +14,13 @@ interface QuestionRendererProps {
 }
 
 // Inline sub-component for Multiple Choice questions to keep lesson modules cohesive
-function MultipleChoiceQuestion({ question, disabled = false }: { question: QuestionWithPayload; disabled?: boolean }) {
+function MultipleChoiceQuestion({
+  question,
+  disabled = false,
+}: {
+  question: QuestionWithPayload;
+  disabled?: boolean;
+}) {
   const questionState = useSessionStore((s) => s.questionStates[question.id]);
   const selectOption = useSessionStore((s) => s.selectOption);
 
@@ -35,7 +41,10 @@ function MultipleChoiceQuestion({ question, disabled = false }: { question: Ques
           Pilihan Ganda
         </span>
         <div className="flex items-center gap-2">
-          <ValidationBadge status={question.validation_status} confidence={question.ai_confidence} />
+          <ValidationBadge
+            status={question.validation_status}
+            confidence={question.ai_confidence}
+          />
           <FlagContentButton questionId={question.id} />
         </div>
       </div>
@@ -44,7 +53,7 @@ function MultipleChoiceQuestion({ question, disabled = false }: { question: Ques
       <div className="bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[140px] shadow-sm relative overflow-visible gap-3">
         <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-teal-500/5 rounded-full blur-xl pointer-events-none" />
-        
+
         {question.audio_url && (
           <div className="z-10 py-1">
             <AudioPlayerMini
@@ -106,7 +115,9 @@ export function QuestionRenderer({ question, disabled = false }: QuestionRendere
       return (
         <div className="p-6 bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-450 border border-rose-100 dark:border-rose-900/40 rounded-2xl text-center space-y-2">
           <p className="font-semibold text-sm">Tipe soal tidak didukung</p>
-          <p className="text-xs opacity-80">Tipe soal &quot;{question.type}&quot; belum diimplementasi pada versi ini.</p>
+          <p className="text-xs opacity-80">
+            Tipe soal &quot;{question.type}&quot; belum diimplementasi pada versi ini.
+          </p>
         </div>
       );
   }

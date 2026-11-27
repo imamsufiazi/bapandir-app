@@ -3,12 +3,7 @@
 import { z } from "zod";
 import { createServerClient, createServiceClient } from "@/lib/supabase/server";
 import { env } from "@/lib/utils/env";
-import { 
-  ValidationStatus, 
-  QuestionType, 
-  Lesson 
-} from "@/types";
-
+import { ValidationStatus, QuestionType, Lesson } from "@/types";
 
 export interface LessonWithPathInfo {
   id: string;
@@ -60,7 +55,10 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
   const supabase = await createServerClient();
 
   // Get current authenticated user
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: User session not found.");
   }
@@ -81,7 +79,7 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
     return [];
   }
 
-  const unitIds = units.map(u => u.id);
+  const unitIds = units.map((u) => u.id);
 
   // 2. Fetch all published lessons within those units, ordered by unit_id and sort_order
   const { data: lessons, error: lessonsError } = await supabase
@@ -105,15 +103,15 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
     throw new Error(`Failed to fetch user progress: ${progressError.message}`);
   }
 
-  const progressMap = new Map<string, typeof progress[0]>();
+  const progressMap = new Map<string, (typeof progress)[0]>();
   if (progress) {
-    progress.forEach(p => progressMap.set(p.lesson_id, p));
+    progress.forEach((p) => progressMap.set(p.lesson_id, p));
   }
 
   // Group lessons by unit_id and sort lessons within units
   const lessonsByUnit = new Map<string, typeof lessons>();
   if (lessons) {
-    lessons.forEach(l => {
+    lessons.forEach((l) => {
       const group = lessonsByUnit.get(l.unit_id) || [];
       group.push(l);
       lessonsByUnit.set(l.unit_id, group);
@@ -123,30 +121,30 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
   // Calculate unlock status sequentially across all units and lessons
   // Order of progression: Unit 1 (Lesson 1 -> Lesson 2 -> ...) -> Unit 2 (Lesson 1 -> ...)
   const sortedUnits = [...units].sort((a, b) => a.sort_order - b.sort_order);
-  
+
   // Flatten all lessons in order to easily resolve sequential dependency
   const flatLessonsWithMetadata: {
-    lesson: typeof lessons[0];
+    lesson: (typeof lessons)[0];
     completed: boolean;
     unlocked: boolean;
     best_accuracy: number | null;
   }[] = [];
 
-  sortedUnits.forEach(u => {
+  sortedUnits.forEach((u) => {
     const unitLessons = lessonsByUnit.get(u.id) || [];
     // Ensure lessons are sorted by sort_order within the unit
     unitLessons.sort((a, b) => a.sort_order - b.sort_order);
 
-    unitLessons.forEach(l => {
+    unitLessons.forEach((l) => {
       const prog = progressMap.get(l.id);
       const completed = prog ? prog.status === "completed" : false;
       const bestAccuracy = prog ? (prog.best_accuracy ? Number(prog.best_accuracy) : null) : null;
-      
+
       flatLessonsWithMetadata.push({
         lesson: l,
         completed,
         unlocked: false, // will be calculated below
-        best_accuracy: bestAccuracy
+        best_accuracy: bestAccuracy,
       });
     });
   });
@@ -164,7 +162,7 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
 
   // Map flat lessons back to their units
   const mappedLessonsByUnitId = new Map<string, LessonWithPathInfo[]>();
-  flatLessonsWithMetadata.forEach(item => {
+  flatLessonsWithMetadata.forEach((item) => {
     const arr = mappedLessonsByUnitId.get(item.lesson.unit_id) || [];
     arr.push({
       id: item.lesson.id,
@@ -173,18 +171,18 @@ export async function getCoursePath(courseId: string): Promise<UnitWithPathInfo[
       xp_reward: item.lesson.xp_reward,
       completed: item.completed,
       unlocked: item.unlocked,
-      best_accuracy: item.best_accuracy
+      best_accuracy: item.best_accuracy,
     });
     mappedLessonsByUnitId.set(item.lesson.unit_id, arr);
   });
 
   // Construct return structure
-  const result: UnitWithPathInfo[] = sortedUnits.map(u => ({
+  const result: UnitWithPathInfo[] = sortedUnits.map((u) => ({
     id: u.id,
     title: u.title,
     description: u.description,
     sort_order: u.sort_order,
-    lessons: mappedLessonsByUnitId.get(u.id) || []
+    lessons: mappedLessonsByUnitId.get(u.id) || [],
   }));
 
   return result;
@@ -198,7 +196,10 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
   const supabase = await createServerClient();
 
   // Get current authenticated user
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: User session not found.");
   }
@@ -231,7 +232,7 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
   let isUnlocked = false;
 
   for (const u of coursePath) {
-    const matchedLesson = u.lessons.find(l => l.id === lessonId);
+    const matchedLesson = u.lessons.find((l) => l.id === lessonId);
     if (matchedLesson) {
       isUnlocked = matchedLesson.unlocked;
       break;
@@ -245,7 +246,8 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
   // 4. Fetch questions associated with this lesson
   const { data: questions, error: questionsError } = await supabase
     .from("questions")
-    .select(`
+    .select(
+      `
       id,
       type,
       prompt,
@@ -254,7 +256,8 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
       validation_status,
       ai_confidence,
       audio_id
-    `)
+    `,
+    )
     .eq("lesson_id", lessonId)
     .order("sort_order", { ascending: true });
 
@@ -265,11 +268,11 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
   if (!questions || questions.length === 0) {
     return {
       lesson,
-      questions: []
+      questions: [],
     };
   }
 
-  const questionIds = questions.map(q => q.id);
+  const questionIds = questions.map((q) => q.id);
 
   // 5. Fetch answer options for these questions
   const { data: options, error: optionsError } = await supabase
@@ -284,7 +287,7 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
 
   const optionsByQuestionId = new Map<string, typeof options>();
   if (options) {
-    options.forEach(o => {
+    options.forEach((o) => {
       const arr = optionsByQuestionId.get(o.question_id) || [];
       arr.push(o);
       optionsByQuestionId.set(o.question_id, arr);
@@ -292,7 +295,7 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
   }
 
   // 6. Resolve audio assets if they exist and generate signed URLs (from private storage)
-  const audioIds = questions.map(q => q.audio_id).filter(Boolean) as string[];
+  const audioIds = questions.map((q) => q.audio_id).filter(Boolean) as string[];
   const audioMap = new Map<string, { storage_path: string; validation_status: ValidationStatus }>();
 
   if (audioIds.length > 0) {
@@ -304,10 +307,10 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
     if (audioError) {
       console.error(`⚠️ Failed to fetch audio assets: ${audioError.message}`);
     } else if (audioAssets) {
-      audioAssets.forEach(asset => {
+      audioAssets.forEach((asset) => {
         audioMap.set(asset.id, {
           storage_path: asset.storage_path,
-          validation_status: asset.validation_status as ValidationStatus
+          validation_status: asset.validation_status as ValidationStatus,
         });
       });
     }
@@ -326,18 +329,22 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
           audioValidationStatus = audioAsset.validation_status;
           try {
             // Generate signed URL with expiration time (TTL) from env
-            const { data, error: signedError } = await supabase
-              .storage
+            const { data, error: signedError } = await supabase.storage
               .from(env.SUPABASE_AUDIO_BUCKET)
               .createSignedUrl(audioAsset.storage_path, env.SIGNED_URL_TTL_SECONDS);
 
             if (signedError) {
-              console.error(`⚠️ Failed to generate signed URL for path "${audioAsset.storage_path}": ${signedError.message}`);
+              console.error(
+                `⚠️ Failed to generate signed URL for path "${audioAsset.storage_path}": ${signedError.message}`,
+              );
             } else if (data) {
               audioUrl = data.signedUrl;
             }
           } catch (err) {
-            console.error(`⚠️ Exception while generating signed URL for audio asset ${q.audio_id}:`, err);
+            console.error(
+              `⚠️ Exception while generating signed URL for audio asset ${q.audio_id}:`,
+              err,
+            );
           }
         }
       }
@@ -352,20 +359,20 @@ export async function getLesson(lessonId: string): Promise<LessonPayload> {
         ai_confidence: q.ai_confidence ? Number(q.ai_confidence) : null,
         audio_url: audioUrl,
         audio_validation_status: audioValidationStatus,
-        answer_options: qOptions.map(opt => ({
+        answer_options: qOptions.map((opt) => ({
           id: opt.id,
           label: opt.label,
           is_correct: opt.is_correct,
           sort_order: opt.sort_order,
-          vocab_id: opt.vocab_id
-        }))
+          vocab_id: opt.vocab_id,
+        })),
       };
-    })
+    }),
   );
 
   return {
     lesson,
-    questions: questionsWithPayload
+    questions: questionsWithPayload,
   };
 }
 
@@ -403,7 +410,9 @@ export interface CompleteLessonResult {
  * Validates and processes a question answer submission, updating user hearts, XP, SRS,
  * attempts, and vocabulary statistics server-authoritatively.
  */
-export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>): Promise<SubmitAnswerResult> {
+export async function submitAnswer(
+  payload: z.infer<typeof submitAnswerSchema>,
+): Promise<SubmitAnswerResult> {
   // Validate request inputs using Zod
   const parsed = submitAnswerSchema.safeParse(payload);
   if (!parsed.success) {
@@ -413,7 +422,10 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
 
   // Verify authenticated session
   const supabase = await createServerClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: User session not found.");
   }
@@ -421,7 +433,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
   // Refill hearts lazily and check if the user has enough health
   const { data: heartsRows, error: heartsError } = await supabase.rpc("get_hearts", {
     p_user_id: user.id,
-    p_heart_refill_minutes: env.HEART_REFILL_MINUTES
+    p_heart_refill_minutes: env.HEART_REFILL_MINUTES,
   });
 
   if (heartsError || !heartsRows || heartsRows.length === 0) {
@@ -438,7 +450,8 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
   // Fetch targeted question and options
   const { data: question, error: questionError } = await supabase
     .from("questions")
-    .select(`
+    .select(
+      `
       id,
       type,
       vocab_id,
@@ -449,7 +462,8 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
         label,
         is_correct
       )
-    `)
+    `,
+    )
     .eq("id", questionId)
     .single();
 
@@ -465,10 +479,10 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
     if (!selectedOptionId) {
       throw new Error("selectedOptionId is required for choice-based questions.");
     }
-    const selectedOption = question.answer_options.find(opt => opt.id === selectedOptionId);
+    const selectedOption = question.answer_options.find((opt) => opt.id === selectedOptionId);
     isCorrect = selectedOption ? selectedOption.is_correct : false;
 
-    const correctOption = question.answer_options.find(opt => opt.is_correct);
+    const correctOption = question.answer_options.find((opt) => opt.is_correct);
     correctAnswerLabel = correctOption ? correctOption.label : "";
   } else {
     if (!answerText) {
@@ -493,7 +507,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
       p_user_id: user.id,
       p_amount: xpGained,
       p_reason: "correct_answer",
-      p_lesson_id: question.lesson_id
+      p_lesson_id: question.lesson_id,
     });
     if (xpError) {
       console.error("⚠️ Failed to award XP:", xpError.message);
@@ -504,7 +518,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
       const { error: srsError } = await supabase.rpc("update_srs", {
         p_user_id: user.id,
         p_vocab_id: question.vocab_id,
-        p_is_correct: true
+        p_is_correct: true,
       });
       if (srsError) {
         console.error("⚠️ Failed to update SRS:", srsError.message);
@@ -521,7 +535,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
       last_refill_at?: string;
     } = {
       current_hearts: finalHearts,
-      updated_at: new Date().toISOString()
+      updated_at: new Date().toISOString(),
     };
 
     if (isMaxHeartsBefore) {
@@ -543,7 +557,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
       const { error: srsError } = await supabase.rpc("update_srs", {
         p_user_id: user.id,
         p_vocab_id: question.vocab_id,
-        p_is_correct: false
+        p_is_correct: false,
       });
       if (srsError) {
         console.error("⚠️ Failed to update SRS:", srsError.message);
@@ -552,13 +566,11 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
   }
 
   // Insert user question attempt record
-  const { error: attemptError } = await serviceClient
-    .from("user_question_attempts")
-    .insert({
-      user_id: user.id,
-      question_id: question.id,
-      is_correct: isCorrect
-    });
+  const { error: attemptError } = await serviceClient.from("user_question_attempts").insert({
+    user_id: user.id,
+    question_id: question.id,
+    is_correct: isCorrect,
+  });
   if (attemptError) {
     console.error("⚠️ Failed to insert question attempt:", attemptError.message);
   }
@@ -570,7 +582,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
       .select("usage_count")
       .eq("id", question.vocab_id)
       .single();
-    
+
     if (vocabRecord) {
       await serviceClient
         .from("vocabulary")
@@ -583,7 +595,7 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
     isCorrect,
     heartsLeft: finalHearts,
     xpGained,
-    correctAnswer: correctAnswerLabel
+    correctAnswer: correctAnswerLabel,
   };
 }
 
@@ -591,7 +603,9 @@ export async function submitAnswer(payload: z.infer<typeof submitAnswerSchema>):
  * Validates and records lesson completion, awarding XP, updating user streaks,
  * checking timezone alignments, and unlocking earned achievements.
  */
-export async function completeLesson(payload: z.infer<typeof completeLessonSchema>): Promise<CompleteLessonResult> {
+export async function completeLesson(
+  payload: z.infer<typeof completeLessonSchema>,
+): Promise<CompleteLessonResult> {
   const parsed = completeLessonSchema.safeParse(payload);
   if (!parsed.success) {
     throw new Error("Invalid request arguments.");
@@ -600,7 +614,10 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
 
   // Retrieve authenticated user
   const supabase = await createServerClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: User session not found.");
   }
@@ -628,21 +645,19 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
   let isFirstCompletion = false;
   if (!existingProgress) {
     isFirstCompletion = true;
-    const { error: insertError } = await serviceClient
-      .from("user_lesson_progress")
-      .insert({
-        user_id: user.id,
-        lesson_id: lessonId,
-        status: "completed",
-        best_accuracy: accuracy,
-        completed_at: new Date().toISOString()
-      });
+    const { error: insertError } = await serviceClient.from("user_lesson_progress").insert({
+      user_id: user.id,
+      lesson_id: lessonId,
+      status: "completed",
+      best_accuracy: accuracy,
+      completed_at: new Date().toISOString(),
+    });
     if (insertError) {
       console.error("⚠️ Failed to insert lesson progress:", insertError.message);
     }
   } else {
     isFirstCompletion = existingProgress.status !== "completed";
-    const bestAccuracy = existingProgress.best_accuracy 
+    const bestAccuracy = existingProgress.best_accuracy
       ? Math.max(Number(existingProgress.best_accuracy), accuracy)
       : accuracy;
 
@@ -651,7 +666,7 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
       .update({
         status: "completed",
         best_accuracy: bestAccuracy,
-        completed_at: new Date().toISOString()
+        completed_at: new Date().toISOString(),
       })
       .eq("id", existingProgress.id);
     if (updateError) {
@@ -669,7 +684,7 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
     p_user_id: user.id,
     p_amount: lessonXpReward,
     p_reason: "lesson_complete",
-    p_lesson_id: lessonId
+    p_lesson_id: lessonId,
   });
   if (lessonXpError) {
     console.error("⚠️ Failed to award lesson XP:", lessonXpError.message);
@@ -687,7 +702,7 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
     timeZone: userTimezone,
     year: "numeric",
     month: "2-digit",
-    day: "2-digit"
+    day: "2-digit",
   });
   const todayStr = formatter.format(new Date());
 
@@ -704,7 +719,7 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
       p_user_id: user.id,
       p_amount: 5,
       p_reason: "streak_bonus",
-      p_lesson_id: lessonId
+      p_lesson_id: lessonId,
     });
     if (streakXpError) {
       console.error("⚠️ Failed to award streak bonus XP:", streakXpError.message);
@@ -712,15 +727,19 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
   }
 
   // 3. Update user streak
-  const { data: updatedStreakRecord, error: touchStreakError } = await supabase.rpc("touch_streak", {
-    p_user_id: user.id
-  });
+  const { data: updatedStreakRecord, error: touchStreakError } = await supabase.rpc(
+    "touch_streak",
+    {
+      p_user_id: user.id,
+    },
+  );
 
   if (touchStreakError) {
     console.error("⚠️ Failed to touch streak:", touchStreakError.message);
   }
 
-  const finalStreakCount = updatedStreakRecord?.current_streak ?? currentStreak?.current_streak ?? 0;
+  const finalStreakCount =
+    updatedStreakRecord?.current_streak ?? currentStreak?.current_streak ?? 0;
 
   // 4. Retrieve completed lessons count to check achievements
   const { count: completedCount } = await supabase
@@ -741,8 +760,9 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
     .select("achievement_id")
     .eq("user_id", user.id);
 
-  const earnedAchievementIds = new Set(userAchievements?.map(ua => ua.achievement_id) || []);
-  const newlyUnlockedAchievements: { code: string; title: string; description: string | null }[] = [];
+  const earnedAchievementIds = new Set(userAchievements?.map((ua) => ua.achievement_id) || []);
+  const newlyUnlockedAchievements: { code: string; title: string; description: string | null }[] =
+    [];
 
   if (allAchievements) {
     for (const achievement of allAchievements) {
@@ -751,7 +771,11 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
       }
 
       let isEligible = false;
-      if (achievement.code === "first_lesson" && isFirstCompletion && resolvedCompletedCount === 1) {
+      if (
+        achievement.code === "first_lesson" &&
+        isFirstCompletion &&
+        resolvedCompletedCount === 1
+      ) {
         isEligible = true;
       } else if (achievement.code === "streak_7" && finalStreakCount >= 7) {
         isEligible = true;
@@ -760,21 +784,22 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
       }
 
       if (isEligible) {
-        const { error: unlockError } = await serviceClient
-          .from("user_achievements")
-          .insert({
-            user_id: user.id,
-            achievement_id: achievement.id
-          });
-        
+        const { error: unlockError } = await serviceClient.from("user_achievements").insert({
+          user_id: user.id,
+          achievement_id: achievement.id,
+        });
+
         if (!unlockError) {
           newlyUnlockedAchievements.push({
             code: achievement.code,
             title: achievement.title,
-            description: achievement.description
+            description: achievement.description,
           });
         } else {
-          console.error(`⚠️ Failed to unlock achievement "${achievement.code}":`, unlockError.message);
+          console.error(
+            `⚠️ Failed to unlock achievement "${achievement.code}":`,
+            unlockError.message,
+          );
         }
       }
     }
@@ -783,7 +808,7 @@ export async function completeLesson(payload: z.infer<typeof completeLessonSchem
   return {
     xpGained: totalXpAwarded,
     newStreak: finalStreakCount,
-    unlockedAchievements: newlyUnlockedAchievements
+    unlockedAchievements: newlyUnlockedAchievements,
   };
 }
 
@@ -801,14 +826,17 @@ export interface RefreshedHeartsResult {
 export async function syncHearts(): Promise<RefreshedHeartsResult> {
   const supabase = await createServerClient();
 
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: User session not found.");
   }
 
   const { data: heartsRows, error: heartsError } = await supabase.rpc("get_hearts", {
     p_user_id: user.id,
-    p_heart_refill_minutes: env.HEART_REFILL_MINUTES
+    p_heart_refill_minutes: env.HEART_REFILL_MINUTES,
   });
 
   if (heartsError || !heartsRows || heartsRows.length === 0) {
@@ -825,14 +853,19 @@ export async function syncHearts(): Promise<RefreshedHeartsResult> {
 }
 
 // Input Zod schema for flagging content
-const flagContentSchema = z.object({
-  vocabId: z.string().uuid().optional(),
-  questionId: z.string().uuid().optional(),
-  reason: z.string().min(3, "Alasan minimal 3 karakter.").max(1000, "Alasan maksimal 1000 karakter."),
-}).refine(data => data.vocabId || data.questionId, {
-  message: "Salah satu dari vocabId atau questionId harus disediakan.",
-  path: ["vocabId"],
-});
+const flagContentSchema = z
+  .object({
+    vocabId: z.string().uuid().optional(),
+    questionId: z.string().uuid().optional(),
+    reason: z
+      .string()
+      .min(3, "Alasan minimal 3 karakter.")
+      .max(1000, "Alasan maksimal 1000 karakter."),
+  })
+  .refine((data) => data.vocabId || data.questionId, {
+    message: "Salah satu dari vocabId atau questionId harus disediakan.",
+    path: ["vocabId"],
+  });
 
 export type FlagContentPayload = z.infer<typeof flagContentSchema>;
 
@@ -842,7 +875,9 @@ export type FlagContentPayload = z.infer<typeof flagContentSchema>;
  * If vocabulary is flagged, increments the flag_count.
  * Includes rate-limiting of maximum 3 reports per minute per user.
  */
-export async function flagContent(payload: FlagContentPayload): Promise<{ success: boolean; message: string }> {
+export async function flagContent(
+  payload: FlagContentPayload,
+): Promise<{ success: boolean; message: string }> {
   // Validate request inputs using Zod
   const parsed = flagContentSchema.safeParse(payload);
   if (!parsed.success) {
@@ -853,7 +888,10 @@ export async function flagContent(payload: FlagContentPayload): Promise<{ succes
 
   // Verify authenticated session
   const supabase = await createServerClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     throw new Error("Unauthorized: Sesi pengguna tidak ditemukan.");
   }
@@ -875,15 +913,13 @@ export async function flagContent(payload: FlagContentPayload): Promise<{ succes
   }
 
   // Insert the content flag using user's client (complying with RLS)
-  const { error: insertError } = await supabase
-    .from("content_flags")
-    .insert({
-      user_id: user.id,
-      vocab_id: vocabId || null,
-      question_id: questionId || null,
-      reason,
-      status: "open"
-    });
+  const { error: insertError } = await supabase.from("content_flags").insert({
+    user_id: user.id,
+    vocab_id: vocabId || null,
+    question_id: questionId || null,
+    reason,
+    status: "open",
+  });
 
   if (insertError) {
     console.error("⚠️ Gagal menyisipkan content flag:", insertError.message);
@@ -909,7 +945,7 @@ export async function flagContent(payload: FlagContentPayload): Promise<{ succes
         .update({
           validation_status: "flagged",
           flag_count: (currentVocab.flag_count || 0) + 1,
-          updated_at: new Date().toISOString()
+          updated_at: new Date().toISOString(),
         })
         .eq("id", vocabId);
 
@@ -924,7 +960,7 @@ export async function flagContent(payload: FlagContentPayload): Promise<{ succes
     const { error: updateError } = await serviceClient
       .from("questions")
       .update({
-        validation_status: "flagged"
+        validation_status: "flagged",
       })
       .eq("id", questionId);
 
@@ -935,5 +971,3 @@ export async function flagContent(payload: FlagContentPayload): Promise<{ succes
 
   return { success: true, message: "Laporan berhasil terkirim." };
 }
-
-

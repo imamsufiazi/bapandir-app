@@ -53,7 +53,7 @@ export function AudioPlayerMini({
     const handleCanPlay = () => {
       setIsLoading(false);
       markReady(audioId);
-      
+
       // AutoPlay once ready
       if (autoPlay) {
         attemptPlay();
@@ -100,7 +100,7 @@ export function AudioPlayerMini({
     try {
       setIsLoading(true);
       setPlayingAudioId(audioId);
-      
+
       await audioRef.current.play();
       setIsPlaying(true);
       setIsLoading(false);
@@ -140,7 +140,8 @@ export function AudioPlayerMini({
     buttonColorClass = "bg-amber-600 hover:bg-amber-700 text-white shadow-inner animate-pulse";
     content = <Pause className={iconSizeClass} />;
   } else if (error) {
-    buttonColorClass = "bg-rose-100 text-rose-500 border border-rose-200 dark:bg-rose-950/30 dark:border-rose-900/50 cursor-not-allowed";
+    buttonColorClass =
+      "bg-rose-100 text-rose-500 border border-rose-200 dark:bg-rose-950/30 dark:border-rose-900/50 cursor-not-allowed";
     content = <AlertCircle className={iconSizeClass} />;
   }
 
@@ -178,7 +179,7 @@ export function AudioPlayerMini({
 
             {/* Validation Tooltip */}
             {showValidationTooltip && (
-              <div 
+              <div
                 className="absolute z-20 bottom-full right-[-8px] sm:right-0 mb-3 w-48 p-2 text-[10px] text-white bg-slate-900/95 dark:bg-slate-800 border border-slate-700/50 rounded-lg shadow-xl animate-in fade-in slide-in-from-bottom-1 duration-150 backdrop-blur-sm"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -187,10 +188,14 @@ export function AudioPlayerMini({
                     <Zap className="w-3 h-3 fill-amber-400 stroke-amber-400" /> Pelafalan AI (TTS)
                   </p>
                   <p className="leading-relaxed text-slate-300">
-                    Audio ini diproduksi oleh kecerdasan buatan (TTS AI) dan belum divalidasi oleh penutur asli.
+                    Audio ini diproduksi oleh kecerdasan buatan (TTS AI) dan belum divalidasi oleh
+                    penutur asli.
                   </p>
                   {/* Tooltip Arrow */}
-                  <div className="absolute top-full right-3 w-2 h-2 bg-slate-900/95 dark:bg-slate-800 border-b border-r border-slate-700/50 rotate-45" style={{ marginTop: "-4px" }} />
+                  <div
+                    className="absolute top-full right-3 w-2 h-2 bg-slate-900/95 dark:bg-slate-800 border-b border-r border-slate-700/50 rotate-45"
+                    style={{ marginTop: "-4px" }}
+                  />
                 </div>
               </div>
             )}
@@ -201,13 +206,13 @@ export function AudioPlayerMini({
       {/* Accessible Help Text */}
       {isLarge && (
         <span className="text-xs text-slate-400 dark:text-slate-500 font-medium tracking-wide">
-          {error 
-            ? "Gagal memuat audio" 
-            : isLoading 
-            ? "Memuat audio..." 
-            : isPlaying 
-            ? "Memutar..." 
-            : "Ketuk untuk mendengar pelafalan"}
+          {error
+            ? "Gagal memuat audio"
+            : isLoading
+              ? "Memuat audio..."
+              : isPlaying
+                ? "Memutar..."
+                : "Ketuk untuk mendengar pelafalan"}
         </span>
       )}
     </div>

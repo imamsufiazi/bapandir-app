@@ -21,18 +21,18 @@ export default function StreakCounter({
   // If streak or active status is passed as props, use them (useful for result page animations)
   // Otherwise, read from Zustand store with timezone-aware calculation.
   const currentStreak = propStreak ?? streakData?.current_streak ?? 0;
-  
+
   const getIsActiveToday = () => {
     if (propIsActiveToday !== undefined) return propIsActiveToday;
     if (!streakData || !streakData.last_active_date) return false;
-    
+
     try {
       const userTimezone = streakData.timezone || "Asia/Makassar";
       const formatter = new Intl.DateTimeFormat("en-CA", {
         timeZone: userTimezone,
         year: "numeric",
         month: "2-digit",
-        day: "2-digit"
+        day: "2-digit",
       });
       const todayStr = formatter.format(new Date());
       return streakData.last_active_date === todayStr;

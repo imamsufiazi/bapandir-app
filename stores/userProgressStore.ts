@@ -18,12 +18,7 @@ export interface UserProgressState {
    * Hydrate all progress fields at once — called from (app)/layout.tsx Server
    * Component after fetching user data server-side.
    */
-  setProgress: (data: {
-    profile: Profile;
-    xp: UserXp;
-    streak: Streak;
-    hearts: Heart;
-  }) => void;
+  setProgress: (data: { profile: Profile; xp: UserXp; streak: Streak; hearts: Heart }) => void;
 
   /**
    * Optimistically update XP total.

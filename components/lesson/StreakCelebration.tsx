@@ -30,7 +30,7 @@ export function StreakCelebration({ streakCount }: StreakCelebrationProps) {
         >
           <Flame className="w-10 h-10 text-white fill-white/10" />
         </motion.div>
-        
+
         {/* Particle circles around flame */}
         <span className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-amber-400 rounded-full animate-ping" />
         <span className="absolute -bottom-1 -right-1 w-3 h-3 bg-orange-400 rounded-full animate-bounce" />

@@ -21,10 +21,7 @@ interface ResultClientProps {
   };
 }
 
-export function ResultClient({
-  lessonTitle,
-  fallbackData,
-}: ResultClientProps) {
+export function ResultClient({ lessonTitle, fallbackData }: ResultClientProps) {
   const router = useRouter();
   const { summary, resetSession } = useSessionStore();
 
@@ -102,7 +99,10 @@ export function ResultClient({
             Tuntung Belajar!
           </h1>
           <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-            Kamu telah menyelesaikan materi <span className="text-amber-500 dark:text-amber-400 font-bold">&quot;{lessonTitle}&quot;</span>
+            Kamu telah menyelesaikan materi{" "}
+            <span className="text-amber-500 dark:text-amber-400 font-bold">
+              &quot;{lessonTitle}&quot;
+            </span>
           </p>
         </motion.div>
       </div>
@@ -118,9 +118,7 @@ export function ResultClient({
         />
 
         {/* Streak Celebration Card */}
-        {displayData.streakCount > 0 && (
-          <StreakCelebration streakCount={displayData.streakCount} />
-        )}
+        {displayData.streakCount > 0 && <StreakCelebration streakCount={displayData.streakCount} />}
       </div>
 
       {/* Bottom Section: Continue Action CTA */}

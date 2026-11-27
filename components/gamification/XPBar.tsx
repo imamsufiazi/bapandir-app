@@ -10,12 +10,7 @@ interface XPBarProps {
   showLabel?: boolean;
 }
 
-export default function XPBar({
-  current,
-  total,
-  variant = "xp",
-  showLabel = false,
-}: XPBarProps) {
+export default function XPBar({ current, total, variant = "xp", showLabel = false }: XPBarProps) {
   const percentage = total > 0 ? Math.min(100, Math.max(0, (current / total) * 100)) : 0;
 
   // Determine color theme based on variant
@@ -40,7 +35,7 @@ export default function XPBar({
           aria-valuemin={0}
           aria-valuemax={total}
         />
-        
+
         {/* Sasirangan Motif highlight overlay for a premium look */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none mix-blend-overlay" />
       </div>
@@ -48,7 +43,9 @@ export default function XPBar({
       {showLabel && (
         <div className="flex justify-between items-center text-[11px] font-bold text-gray-500 dark:text-gray-400 px-1">
           <span>{variant === "xp" ? "XP" : "Soal"}</span>
-          <span>{current} / {total}</span>
+          <span>
+            {current} / {total}
+          </span>
         </div>
       )}
     </div>

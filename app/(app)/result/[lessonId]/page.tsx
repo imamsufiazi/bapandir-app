@@ -13,7 +13,10 @@ export default async function ResultPage({ params }: PageProps) {
   try {
     // 1. Initialize Supabase and check authenticated session
     const supabase = await createServerClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
     if (authError || !user) {
       redirect("/login");
@@ -73,12 +76,7 @@ export default async function ResultPage({ params }: PageProps) {
       streakCount: streak?.current_streak ?? 0,
     };
 
-    return (
-      <ResultClient
-        lessonTitle={lesson.title}
-        fallbackData={fallbackData}
-      />
-    );
+    return <ResultClient lessonTitle={lesson.title} fallbackData={fallbackData} />;
   } catch (err) {
     console.error("❌ ResultPage Server Side Processing Exception:", err);
     redirect("/home");

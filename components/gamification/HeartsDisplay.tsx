@@ -35,7 +35,7 @@ export default function HeartsDisplay({
     setIsSyncing(true);
     try {
       const refreshed = await syncHearts();
-      
+
       // Update Zustand store authoritatively
       useUserProgressStore.setState((state) => {
         if (!state.hearts) return {};
@@ -139,13 +139,9 @@ export default function HeartsDisplay({
             isLowHearts ? "scale-110 animate-bounce" : "hover:scale-110 active:scale-95"
           }`}
         />
-        <span className="text-sm font-black tracking-wide">
-          {currentHearts}
-        </span>
+        <span className="text-sm font-black tracking-wide">{currentHearts}</span>
 
-        {isSyncing && (
-          <Loader2 className="w-3 h-3 animate-spin text-[#ff4b4b]/60 ml-0.5" />
-        )}
+        {isSyncing && <Loader2 className="w-3 h-3 animate-spin text-[#ff4b4b]/60 ml-0.5" />}
       </div>
 
       {/* Countdown Refill Timer pill */}

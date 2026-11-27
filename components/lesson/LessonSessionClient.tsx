@@ -2,7 +2,15 @@
 
 import React, { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Heart, CheckCircle2, XCircle, ChevronRight, Home, RefreshCw } from "lucide-react";
+import {
+  ArrowLeft,
+  Heart,
+  CheckCircle2,
+  XCircle,
+  ChevronRight,
+  Home,
+  RefreshCw,
+} from "lucide-react";
 import { QuestionWithPayload, submitAnswer, completeLesson } from "@/lib/actions/lesson";
 import { useSessionStore } from "@/stores/sessionStore";
 import { QuestionRenderer } from "./QuestionRenderer";
@@ -91,7 +99,7 @@ export function LessonSessionClient({
 
   // Calculate overall progress percentage
   const totalQuestions = questions.length;
-  const progressPercent = Math.min(((activeIndex) / totalQuestions) * 100, 100);
+  const progressPercent = Math.min((activeIndex / totalQuestions) * 100, 100);
 
   const handleCheckAnswer = async () => {
     if (currentStatus !== "unanswered" || isSubmitting || !selectedOptionId) return;
@@ -110,7 +118,7 @@ export function LessonSessionClient({
 
       const elapsed = Date.now() - startTime;
       reconcileAnswer(activeQuestion.id, response, elapsed);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       console.error("❌ submitAnswer Error:", err);
       setErrorMessage(err.message || "Gagal mengirim jawaban. Silakan coba lagi.");
@@ -154,7 +162,7 @@ export function LessonSessionClient({
         reconcileCompletion(response);
         // Redirect user to the results screen
         router.push(`/result/${lessonId}`);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
         console.error("❌ completeLesson Error:", err);
         setErrorMessage(err.message || "Gagal menyelesaikan pelajaran pada server.");
@@ -179,11 +187,14 @@ export function LessonSessionClient({
             0
           </span>
         </div>
-        
+
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Kehabisan Nyawa!</h2>
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+            Kehabisan Nyawa!
+          </h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm leading-relaxed">
-            Jangan khawatir, kegagalan adalah bagian dari belajar. Nyawa Anda akan terisi kembali secara otomatis seiring waktu.
+            Jangan khawatir, kegagalan adalah bagian dari belajar. Nyawa Anda akan terisi kembali
+            secara otomatis seiring waktu.
           </p>
         </div>
 
@@ -226,7 +237,9 @@ export function LessonSessionClient({
         {/* Hearts Counter */}
         <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-rose-50 dark:bg-rose-950/30 rounded-xl border border-rose-100 dark:border-rose-900/40">
           <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-          <span className="text-xs font-bold text-rose-600 dark:text-rose-400">{heartsRemaining}</span>
+          <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
+            {heartsRemaining}
+          </span>
         </div>
       </header>
 
@@ -263,20 +276,24 @@ export function LessonSessionClient({
       </main>
 
       {/* 3. Bottom Feedback Panel (DUOLINGO STYLE) */}
-      <footer className={`sticky bottom-0 w-full border-t p-4 z-20 transition-all duration-200 ${
-        currentStatus === "correct"
-          ? "bg-emerald-50 border-emerald-200 dark:bg-slate-900 dark:border-emerald-950"
-          : currentStatus === "wrong"
-          ? "bg-rose-50 border-rose-200 dark:bg-slate-900 dark:border-rose-950"
-          : "bg-white border-slate-100 dark:bg-slate-950 dark:border-slate-900"
-      }`}>
+      <footer
+        className={`sticky bottom-0 w-full border-t p-4 z-20 transition-all duration-200 ${
+          currentStatus === "correct"
+            ? "bg-emerald-50 border-emerald-200 dark:bg-slate-900 dark:border-emerald-950"
+            : currentStatus === "wrong"
+              ? "bg-rose-50 border-rose-200 dark:bg-slate-900 dark:border-rose-950"
+              : "bg-white border-slate-100 dark:bg-slate-950 dark:border-slate-900"
+        }`}
+      >
         <div className="flex flex-col space-y-4">
           {/* Feedback details */}
           {currentStatus === "correct" && (
             <div className="flex items-start gap-3 animate-in fade-in slide-in-from-bottom-1 duration-150">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <h4 className="text-sm font-bold text-emerald-800 dark:text-emerald-400">Luar biasa! Benar.</h4>
+                <h4 className="text-sm font-bold text-emerald-800 dark:text-emerald-400">
+                  Luar biasa! Benar.
+                </h4>
                 <p className="text-xs text-emerald-600 dark:text-emerald-500">Mendapatkan +2 XP</p>
               </div>
             </div>
@@ -286,9 +303,14 @@ export function LessonSessionClient({
             <div className="flex items-start gap-3 animate-in fade-in slide-in-from-bottom-1 duration-150">
               <XCircle className="w-6 h-6 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <h4 className="text-sm font-bold text-rose-800 dark:text-rose-400">Jawaban kurang tepat</h4>
+                <h4 className="text-sm font-bold text-rose-800 dark:text-rose-400">
+                  Jawaban kurang tepat
+                </h4>
                 <p className="text-xs text-rose-700 dark:text-rose-350">
-                  Kunci: <span className="font-semibold">&quot;{activeState?.correctAnswerLabel}&quot;</span>
+                  Kunci:{" "}
+                  <span className="font-semibold">
+                    &quot;{activeState?.correctAnswerLabel}&quot;
+                  </span>
                 </p>
               </div>
             </div>

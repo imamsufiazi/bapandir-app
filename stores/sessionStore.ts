@@ -1,5 +1,9 @@
 import { create } from "zustand";
-import type { QuestionWithPayload, SubmitAnswerResult, CompleteLessonResult } from "@/lib/actions/lesson";
+import type {
+  QuestionWithPayload,
+  SubmitAnswerResult,
+  CompleteLessonResult,
+} from "@/lib/actions/lesson";
 
 // ─── Per-question answer status ───────────────────────────────────────────────
 
@@ -35,12 +39,12 @@ export interface SessionSummary {
 // ─── Session status ────────────────────────────────────────────────────────────
 
 export type SessionStatus =
-  | "idle"        // No active session
-  | "active"      // Session in progress
+  | "idle" // No active session
+  | "active" // Session in progress
   | "out_of_hearts" // Paused: no hearts — show refill prompt
-  | "completing"  // completeLesson call in-flight
-  | "completed"   // Session fully done, summary available
-  | "error";      // Unrecoverable error
+  | "completing" // completeLesson call in-flight
+  | "completed" // Session fully done, summary available
+  | "error"; // Unrecoverable error
 
 // ─── Store interface ───────────────────────────────────────────────────────────
 
@@ -272,9 +276,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       if (!existing) return {};
 
       const newStatus: AnswerStatus = result.isCorrect ? "correct" : "wrong";
-      const newCorrectCount = result.isCorrect
-        ? state.correctCount + 1
-        : state.correctCount;
+      const newCorrectCount = result.isCorrect ? state.correctCount + 1 : state.correctCount;
 
       return {
         questionStates: {
@@ -312,11 +314,10 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   reconcileCompletion: (result) =>
     set((state) => {
       const answeredCount = Object.values(state.questionStates).filter(
-        (qs) => qs.status === "correct" || qs.status === "wrong"
+        (qs) => qs.status === "correct" || qs.status === "wrong",
       ).length;
 
-      const accuracy =
-        answeredCount > 0 ? state.correctCount / answeredCount : 0;
+      const accuracy = answeredCount > 0 ? state.correctCount / answeredCount : 0;
 
       const summary: SessionSummary = {
         totalQuestions: state.questions.length,
@@ -334,8 +335,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     }),
 
   // ── setError ───────────────────────────────────────────────────────────────
-  setError: (message) =>
-    set({ status: "error", error: message, isSubmitting: false }),
+  setError: (message) => set({ status: "error", error: message, isSubmitting: false }),
 
   // ── setSubmitting ──────────────────────────────────────────────────────────
   setSubmitting: (submitting) => set({ isSubmitting: submitting }),
@@ -359,9 +359,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     const { questions, questionStates } = get();
     if (questions.length === 0) return false;
     return questions.every(
-      (q) =>
-        questionStates[q.id]?.status === "correct" ||
-        questionStates[q.id]?.status === "wrong"
+      (q) => questionStates[q.id]?.status === "correct" || questionStates[q.id]?.status === "wrong",
     );
   },
 
@@ -369,9 +367,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   getRunningAccuracy: () => {
     const { questions, questionStates, correctCount } = get();
     const answeredCount = questions.filter(
-      (q) =>
-        questionStates[q.id]?.status === "correct" ||
-        questionStates[q.id]?.status === "wrong"
+      (q) => questionStates[q.id]?.status === "correct" || questionStates[q.id]?.status === "wrong",
     ).length;
     return answeredCount > 0 ? correctCount / answeredCount : 0;
   },

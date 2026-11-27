@@ -52,7 +52,7 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
           vocab.banjar.toLowerCase().includes(query) ||
           vocab.indonesian.toLowerCase().includes(query) ||
           (vocab.example_banjar && vocab.example_banjar.toLowerCase().includes(query)) ||
-          (vocab.example_indonesian && vocab.example_indonesian.toLowerCase().includes(query))
+          (vocab.example_indonesian && vocab.example_indonesian.toLowerCase().includes(query)),
       );
     }
 
@@ -98,7 +98,7 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
             </p>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-1.5 bg-white/70 dark:bg-[#1a1411]/60 px-2.5 py-1 rounded-full border border-slate-100 dark:border-amber-950/20 shadow-sm text-[10px] font-black text-slate-700 dark:text-amber-200 whitespace-nowrap shrink-0">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>{stats.percentage}% Tervalidasi Penutur</span>
@@ -137,7 +137,10 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
           </button>
 
           {/* Quick Clear if Filters Active */}
-          {(selectedDialect !== "all" || selectedStatus !== "all" || searchQuery !== "" || selectedSort !== "newest") && (
+          {(selectedDialect !== "all" ||
+            selectedStatus !== "all" ||
+            searchQuery !== "" ||
+            selectedSort !== "newest") && (
             <button
               type="button"
               onClick={handleResetFilters}
@@ -170,7 +173,13 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
                       : "bg-white dark:bg-[#1a1411] text-slate-650 dark:text-slate-350 border-slate-150 dark:border-amber-950/15 hover:bg-slate-50 dark:hover:bg-amber-950/10"
                   }`}
                 >
-                  {d === "all" ? "Semua" : d === "hulu" ? "Dialek Hulu" : d === "kuala" ? "Dialek Kuala" : "Dialek Umum"}
+                  {d === "all"
+                    ? "Semua"
+                    : d === "hulu"
+                      ? "Dialek Hulu"
+                      : d === "kuala"
+                        ? "Dialek Kuala"
+                        : "Dialek Umum"}
                 </button>
               ))}
             </div>
@@ -182,26 +191,28 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
               Status Validasi
             </label>
             <div className="flex flex-col gap-2">
-              {(["all", "human_validated", "ai_generated", "flagged"] as StatusFilter[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setSelectedStatus(s)}
-                  className={`w-full text-center py-2.5 px-4 text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-[0.98] select-none touch-manipulation border ${
-                    selectedStatus === s
-                      ? "bg-slate-800 text-white border-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500 font-extrabold shadow-sm"
-                      : "bg-white dark:bg-[#1a1411] text-slate-650 dark:text-slate-350 border-slate-150 dark:border-amber-950/15 hover:bg-slate-50 dark:hover:bg-amber-950/10"
-                  }`}
-                >
-                  {s === "all"
-                    ? "Semua"
-                    : s === "human_validated"
-                    ? "Tervalidasi"
-                    : s === "ai_generated"
-                    ? "Belum Ditinjau"
-                    : "Dilaporkan"}
-                </button>
-              ))}
+              {(["all", "human_validated", "ai_generated", "flagged"] as StatusFilter[]).map(
+                (s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSelectedStatus(s)}
+                    className={`w-full text-center py-2.5 px-4 text-xs font-bold rounded-xl cursor-pointer transition-all active:scale-[0.98] select-none touch-manipulation border ${
+                      selectedStatus === s
+                        ? "bg-slate-800 text-white border-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500 font-extrabold shadow-sm"
+                        : "bg-white dark:bg-[#1a1411] text-slate-650 dark:text-slate-350 border-slate-150 dark:border-amber-950/15 hover:bg-slate-50 dark:hover:bg-amber-950/10"
+                    }`}
+                  >
+                    {s === "all"
+                      ? "Semua"
+                      : s === "human_validated"
+                        ? "Tervalidasi"
+                        : s === "ai_generated"
+                          ? "Belum Ditinjau"
+                          : "Dilaporkan"}
+                  </button>
+                ),
+              )}
             </div>
           </div>
 
@@ -222,7 +233,11 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
                       : "bg-white dark:bg-[#1a1411] text-slate-650 dark:text-slate-350 border-slate-150 dark:border-amber-950/15 hover:bg-slate-50 dark:hover:bg-amber-950/10"
                   }`}
                 >
-                  {s === "newest" ? "Terbaru" : s === "alphabetical" ? "Abjad A-Z" : "Paling Sering Digunakan"}
+                  {s === "newest"
+                    ? "Terbaru"
+                    : s === "alphabetical"
+                      ? "Abjad A-Z"
+                      : "Paling Sering Digunakan"}
                 </button>
               ))}
             </div>
@@ -248,7 +263,8 @@ export function VocabularyList({ initialVocabs }: VocabularyListProps) {
               Kosakata Tidak Ditemukan
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-normal max-w-xs mx-auto">
-              Tidak ada kata Banjar atau arti Indonesia yang cocok dengan kriteria filter Anda saat ini.
+              Tidak ada kata Banjar atau arti Indonesia yang cocok dengan kriteria filter Anda saat
+              ini.
             </p>
           </div>
           <div className="pt-2">

@@ -112,7 +112,10 @@ export function VocabCard({ vocab }: VocabCardProps) {
           <div className="flex items-start gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/10 rounded-lg p-2 leading-relaxed">
             <HelpCircle className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 flex-shrink-0 mt-0.5" />
             <span>
-              <strong className="text-amber-600 dark:text-amber-300 font-semibold">Info Budaya:</strong> {vocab.cultural_note}
+              <strong className="text-amber-600 dark:text-amber-300 font-semibold">
+                Info Budaya:
+              </strong>{" "}
+              {vocab.cultural_note}
             </span>
           </div>
         )}

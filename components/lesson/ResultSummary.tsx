@@ -27,7 +27,7 @@ export function ResultSummary({
     let start = 0;
     const duration = 1000; // 1 second
     const stepTime = Math.max(Math.floor(duration / xpGained), 15);
-    
+
     const timer = setInterval(() => {
       start += 1;
       setXpDisplay(start);
@@ -68,7 +68,8 @@ export function ResultSummary({
         {(() => {
           let cardBg = "bg-rose-50 dark:bg-rose-950/20 border-rose-100 dark:border-rose-900/40";
           if (accuracy >= 0.8) {
-            cardBg = "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-100 dark:border-emerald-900/40";
+            cardBg =
+              "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-100 dark:border-emerald-900/40";
           } else if (accuracy >= 0.5) {
             cardBg = "bg-amber-50 dark:bg-amber-950/20 border-amber-100 dark:border-amber-900/40";
           }

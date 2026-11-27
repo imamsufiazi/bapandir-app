@@ -9,11 +9,7 @@ interface AccuracyRingProps {
   strokeWidth?: number;
 }
 
-export function AccuracyRing({
-  accuracy,
-  size = 120,
-  strokeWidth = 10,
-}: AccuracyRingProps) {
+export function AccuracyRing({ accuracy, size = 120, strokeWidth = 10 }: AccuracyRingProps) {
   // Normalize accuracy value
   const validAccuracy = Math.min(Math.max(accuracy, 0), 1);
   const percentage = Math.round(validAccuracy * 100);
@@ -66,16 +62,18 @@ export function AccuracyRing({
             cy={size / 2}
           />
         </svg>
-        
+
         {/* Percentage Label */}
-        <div 
+        <div
           className={`absolute inset-0 flex flex-col items-center justify-center text-center notranslate ${textColor}`}
           translate="no"
         >
           <span className={`${size < 100 ? "text-[14px]" : "text-xl"} font-black leading-none`}>
             {percentage}%
           </span>
-          <span className={`${size < 100 ? "text-[8px]" : "text-[9px]"} font-extrabold uppercase tracking-wider opacity-85 mt-1 leading-none`}>
+          <span
+            className={`${size < 100 ? "text-[8px]" : "text-[9px]"} font-extrabold uppercase tracking-wider opacity-85 mt-1 leading-none`}
+          >
             Akurasi
           </span>
         </div>

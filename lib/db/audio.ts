@@ -61,7 +61,10 @@ export async function getAudioAssetByVocabId(vocabId: string): Promise<AudioAsse
     if (error) throw error;
     return data as AudioAsset | null;
   } catch (err) {
-    console.warn(`⚠️ [Supabase DB Fallback] Failed to fetch from real Supabase. Falling back to mock. Reason:`, (err as Error).message);
+    console.warn(
+      `⚠️ [Supabase DB Fallback] Failed to fetch from real Supabase. Falling back to mock. Reason:`,
+      (err as Error).message,
+    );
     return mockAudioDb.get(vocabId) || null;
   }
 }
@@ -78,7 +81,7 @@ export async function checkDailyTTSBudgetExceeded(limit: number): Promise<boolea
     const generatedToday = Array.from(mockAudioDb.values()).filter(
       (asset) =>
         asset.source === "ai_tts" &&
-        new Date(asset.created_at).getTime() >= new Date().setUTCHours(0, 0, 0, 0)
+        new Date(asset.created_at).getTime() >= new Date().setUTCHours(0, 0, 0, 0),
     ).length;
     console.log(`[TTS Budget Checker Mock] Generated today: ${generatedToday}/${limit}`);
     return generatedToday >= limit;
@@ -96,16 +99,19 @@ export async function checkDailyTTSBudgetExceeded(limit: number): Promise<boolea
       .gte("created_at", startOfUtcDay.toISOString());
 
     if (error) throw error;
-    
+
     const generatedToday = count ?? 0;
     console.log(`[TTS Budget Checker] Generated today: ${generatedToday}/${limit}`);
     return generatedToday >= limit;
   } catch (err) {
-    console.warn(`⚠️ [Supabase DB Fallback] Failed to check budget from real Supabase. Falling back to mock. Reason:`, (err as Error).message);
+    console.warn(
+      `⚠️ [Supabase DB Fallback] Failed to check budget from real Supabase. Falling back to mock. Reason:`,
+      (err as Error).message,
+    );
     const generatedToday = Array.from(mockAudioDb.values()).filter(
       (asset) =>
         asset.source === "ai_tts" &&
-        new Date(asset.created_at).getTime() >= new Date().setUTCHours(0, 0, 0, 0)
+        new Date(asset.created_at).getTime() >= new Date().setUTCHours(0, 0, 0, 0),
     ).length;
     return generatedToday >= limit;
   }
@@ -118,7 +124,10 @@ export async function checkDailyTTSBudgetExceeded(limit: number): Promise<boolea
  * @param storagePath Path where the file will be saved inside the bucket
  * @param audioBuffer The WAV binary audio data
  */
-export async function uploadAudioToStorage(storagePath: string, audioBuffer: Buffer): Promise<string> {
+export async function uploadAudioToStorage(
+  storagePath: string,
+  audioBuffer: Buffer,
+): Promise<string> {
   if (!isSupabaseConfigured()) {
     return saveToMockLocalStorage(storagePath, audioBuffer);
   }
@@ -138,7 +147,10 @@ export async function uploadAudioToStorage(storagePath: string, audioBuffer: Buf
     console.log(`[Storage] Uploaded audio file to bucket "${bucketName}" at path "${storagePath}"`);
     return data.path;
   } catch (err) {
-    console.warn(`⚠️ [Supabase Storage Fallback] Failed to upload to real Supabase Storage. Falling back to mock local storage. Reason:`, (err as Error).message);
+    console.warn(
+      `⚠️ [Supabase Storage Fallback] Failed to upload to real Supabase Storage. Falling back to mock local storage. Reason:`,
+      (err as Error).message,
+    );
     return saveToMockLocalStorage(storagePath, audioBuffer);
   }
 }
@@ -149,11 +161,11 @@ export async function uploadAudioToStorage(storagePath: string, audioBuffer: Buf
 function saveToMockLocalStorage(storagePath: string, audioBuffer: Buffer): string {
   const localDir = path.resolve(process.cwd(), "scratch", "mock_storage");
   const localFilePath = path.join(localDir, storagePath);
-  
+
   // Ensure target directory exists
   fs.mkdirSync(path.dirname(localFilePath), { recursive: true });
   fs.writeFileSync(localFilePath, audioBuffer);
-  
+
   console.log(`[Mock Local Storage] Saved audio file to local path: "${localFilePath}"`);
   return storagePath;
 }
@@ -172,7 +184,9 @@ export async function createAudioForVocab(vocabId: string, text: string): Promis
   // 1. Aggressive Caching Check
   const cachedAsset = await getAudioAssetByVocabId(vocabId);
   if (cachedAsset) {
-    console.log(`[TTS Cache HIT] Existing audio asset found for vocabId="${vocabId}". skipping generation.`);
+    console.log(
+      `[TTS Cache HIT] Existing audio asset found for vocabId="${vocabId}". skipping generation.`,
+    );
     return cachedAsset;
   }
 
@@ -233,7 +247,10 @@ export async function createAudioForVocab(vocabId: string, text: string): Promis
     console.log(`[TTS Database] Registered audio asset record in DB: id="${data.id}"`);
     return data as AudioAsset;
   } catch (err) {
-    console.warn(`⚠️ [Supabase DB Fallback] Failed to save to real database. Falling back to mock. Reason:`, (err as Error).message);
+    console.warn(
+      `⚠️ [Supabase DB Fallback] Failed to save to real database. Falling back to mock. Reason:`,
+      (err as Error).message,
+    );
     const mockAsset: AudioAsset = {
       id: crypto.randomUUID(),
       vocab_id: vocabId,

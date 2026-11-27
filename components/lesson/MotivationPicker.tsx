@@ -117,9 +117,7 @@ export default function MotivationPicker({ onSelect }: MotivationPickerProps) {
                       : "border-gray-300 dark:border-amber-900/40"
                   }`}
                 >
-                  {isSelected && (
-                    <div className="w-2 h-2 rounded-full bg-white" />
-                  )}
+                  {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
                 </div>
               </div>
             </Card>

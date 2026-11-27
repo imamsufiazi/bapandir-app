@@ -44,10 +44,7 @@ export function LessonNode({
     if (!isOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setActivePopoverId(null);
       }
     };
@@ -68,14 +65,17 @@ export function LessonNode({
   let icon = null;
 
   if (isCompleted) {
-    statusStyle = "bg-gradient-to-br from-amber-400 to-yellow-500 text-white border-4 border-amber-300 dark:border-amber-600 shadow-[0_4px_15px_rgba(245,158,11,0.3)] scale-100 hover:scale-105 active:scale-95";
+    statusStyle =
+      "bg-gradient-to-br from-amber-400 to-yellow-500 text-white border-4 border-amber-300 dark:border-amber-600 shadow-[0_4px_15px_rgba(245,158,11,0.3)] scale-100 hover:scale-105 active:scale-95";
     icon = <Check className="w-6 h-6 stroke-[3]" />;
   } else if (isAvailable) {
-    statusStyle = "bg-gradient-to-br from-[#e5a93b] to-amber-500 text-white border-4 border-amber-200 dark:border-amber-900 shadow-[0_6px_20px_rgba(229,169,59,0.4)] scale-110 hover:scale-115 active:scale-100";
+    statusStyle =
+      "bg-gradient-to-br from-[#e5a93b] to-amber-500 text-white border-4 border-amber-200 dark:border-amber-900 shadow-[0_6px_20px_rgba(229,169,59,0.4)] scale-110 hover:scale-115 active:scale-100";
     icon = <Play className="w-6 h-6 stroke-[3] fill-current ml-0.5" />;
   } else {
     // Locked
-    statusStyle = "bg-gray-200 dark:bg-amber-950/20 text-gray-400 dark:text-gray-600 border-4 border-gray-300 dark:border-amber-950/30 opacity-75 cursor-not-allowed";
+    statusStyle =
+      "bg-gray-200 dark:bg-amber-950/20 text-gray-400 dark:text-gray-600 border-4 border-gray-300 dark:border-amber-950/30 opacity-75 cursor-not-allowed";
     icon = <Lock className="w-5 h-5 stroke-[2.5]" />;
   }
 
@@ -86,7 +86,7 @@ export function LessonNode({
   const shiftMultiplier = 4; // 22 * 4 = 88px max shift
   const popoverXShift = -xOffsetPercent * shiftMultiplier;
   // Arrow position: opposite of the popover shift, converted to percentage of popover width (256px)
-  const arrowLeftPercent = 50 + (xOffsetPercent * shiftMultiplier / 256) * 100;
+  const arrowLeftPercent = 50 + ((xOffsetPercent * shiftMultiplier) / 256) * 100;
 
   return (
     <div
@@ -137,13 +137,13 @@ export function LessonNode({
       )}
 
       {isOpen && (
-        <div 
+        <div
           className="absolute z-40 bottom-20 w-64 p-4 bg-white dark:bg-[#1b1511] rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] border border-gray-100 dark:border-amber-950/20 text-center animate-in fade-in slide-in-from-bottom-2 duration-200"
           style={{ left: "50%", transform: `translateX(calc(-50% + ${popoverXShift}px))` }}
         >
           {/* Arrow */}
-          <div 
-            className="absolute bottom-[-8px] w-4 h-4 rotate-45 bg-white dark:bg-[#1b1511] border-r border-b border-gray-100 dark:border-amber-950/20" 
+          <div
+            className="absolute bottom-[-8px] w-4 h-4 rotate-45 bg-white dark:bg-[#1b1511] border-r border-b border-gray-100 dark:border-amber-950/20"
             style={{ left: `${arrowLeftPercent}%`, transform: "translateX(-50%) rotate(45deg)" }}
           />
 
@@ -154,10 +154,9 @@ export function LessonNode({
                 <BookOpen className="w-2.5 h-2.5" />
                 Lesson {lesson.sort_order}
               </span>
-              
+
               <span className="text-[10px] font-black text-emerald-500 dark:text-emerald-400 uppercase tracking-widest flex items-center gap-0.5">
-                <Sparkles className="w-3 h-3 fill-current" />
-                +{lesson.xp_reward} XP
+                <Sparkles className="w-3 h-3 fill-current" />+{lesson.xp_reward} XP
               </span>
             </div>
 
@@ -166,9 +165,9 @@ export function LessonNode({
                 {lesson.title}
               </h4>
               <p className="text-[11px] font-medium text-gray-400 dark:text-gray-500">
-                {isCompleted 
+                {isCompleted
                   ? `Selesai dengan akurasi terbaik: ${lesson.best_accuracy ? `${Math.round(lesson.best_accuracy * 100)}%` : "100%"}`
-                  : isAvailable 
+                  : isAvailable
                     ? "Siap untuk dipelajari. Ketuk tombol untuk mulai!"
                     : "Materi terkunci. Selesaikan materi sebelumnya untuk membuka."}
               </p>

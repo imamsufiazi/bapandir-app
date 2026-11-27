@@ -9,7 +9,7 @@ interface StoreHydratorProps {
 }
 
 /**
- * Komponen pembantu untuk menghidrasi store Zustand (userProgressStore) 
+ * Komponen pembantu untuk menghidrasi store Zustand (userProgressStore)
  * dengan data yang diambil dari server agar langsung tersedia tanpa jeda/loading di sisi klien.
  */
 export default function StoreHydrator({ initialData }: StoreHydratorProps) {

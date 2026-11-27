@@ -40,7 +40,10 @@ export function ListenChooseQuestion({ question, disabled = false }: ListenChoos
           Dengar & Pilih
         </span>
         <div className="flex items-center gap-2">
-          <ValidationBadge status={question.validation_status} confidence={question.ai_confidence} />
+          <ValidationBadge
+            status={question.validation_status}
+            confidence={question.ai_confidence}
+          />
           <FlagContentButton questionId={question.id} />
         </div>
       </div>

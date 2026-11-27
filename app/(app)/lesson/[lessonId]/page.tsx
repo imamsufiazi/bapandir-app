@@ -16,7 +16,10 @@ export default async function LessonPage({ params }: PageProps) {
   try {
     // 1. Initialize Supabase and check session
     const supabase = await createServerClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
     if (authError || !user) {
       return (
@@ -64,7 +67,8 @@ export default async function LessonPage({ params }: PageProps) {
           <div className="space-y-2">
             <h1 className="text-xl font-bold">Materi Belum Tersedia</h1>
             <p className="text-sm text-slate-500 max-w-xs leading-relaxed">
-              Pelajaran &quot;{lesson.title}&quot; saat ini belum memiliki daftar pertanyaan yang valid.
+              Pelajaran &quot;{lesson.title}&quot; saat ini belum memiliki daftar pertanyaan yang
+              valid.
             </p>
           </div>
           <Link
@@ -87,7 +91,7 @@ export default async function LessonPage({ params }: PageProps) {
         initialHearts={currentHearts}
       />
     );
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (err: any) {
     console.error("❌ LessonPage Server Rendering Exception:", err);
 
@@ -99,7 +103,8 @@ export default async function LessonPage({ params }: PageProps) {
         <div className="space-y-2">
           <h1 className="text-xl font-bold">Gagal Memuat Pelajaran</h1>
           <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
-            {err.message || "Terjadi kesalahan internal saat menyiapkan data belajar. Silakan coba beberapa saat lagi."}
+            {err.message ||
+              "Terjadi kesalahan internal saat menyiapkan data belajar. Silakan coba beberapa saat lagi."}
           </p>
         </div>
         <div className="flex items-center gap-3">

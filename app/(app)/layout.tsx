@@ -6,9 +6,12 @@ import { AppShell, BottomNav, StoreHydrator } from "@/components/layout";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createServerClient();
-  
+
   // Verifikasi sesi pengguna secara server-side
-  const { data: { user }, error: sessionError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: sessionError,
+  } = await supabase.auth.getUser();
   if (!user || sessionError) {
     redirect("/login");
   }
@@ -27,14 +30,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <>
       {/* Menghidrasi store Zustand secara instan di klien */}
       <StoreHydrator initialData={progressData} />
-      
+
       {/* Frame utama aplikasi (mobile-first AppShell) */}
       <AppShell>
         {/* Kontainer konten utama halaman (scrollable) */}
-        <main className="flex-grow w-full overflow-y-auto pb-20 relative">
-          {children}
-        </main>
-        
+        <main className="flex-grow w-full overflow-y-auto pb-20 relative">{children}</main>
+
         {/* Menu navigasi bawah yang persisten */}
         <BottomNav />
       </AppShell>

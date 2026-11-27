@@ -7,12 +7,7 @@ import { persist } from "zustand/middleware";
  * Motivation codes from the onboarding screen MotivationPicker.
  * Persisted to localStorage → synced to profiles.motivation on register.
  */
-export type MotivationCode =
-  | "travel"
-  | "culture"
-  | "family"
-  | "language_lover"
-  | "other";
+export type MotivationCode = "travel" | "culture" | "family" | "language_lover" | "other";
 
 export type ThemeMode = "light" | "dark";
 
@@ -97,8 +92,7 @@ export const useUiStore = create<UiStoreState>()(
       theme: "dark", // Sleek heritage dark theme by default
 
       // ── setSelectedMotivation ────────────────────────────────────────────
-      setSelectedMotivation: (motivation) =>
-        set({ selectedMotivation: motivation }),
+      setSelectedMotivation: (motivation) => set({ selectedMotivation: motivation }),
 
       // ── setTheme ─────────────────────────────────────────────────────────
       setTheme: (theme) => set({ theme }),
@@ -107,8 +101,7 @@ export const useUiStore = create<UiStoreState>()(
       setFeedbackModalOpen: (open) => set({ isFeedbackModalOpen: open }),
 
       // ── setOutOfHeartsSheetOpen ──────────────────────────────────────────
-      setOutOfHeartsSheetOpen: (open) =>
-        set({ isOutOfHeartsSheetOpen: open }),
+      setOutOfHeartsSheetOpen: (open) => set({ isOutOfHeartsSheetOpen: open }),
 
       // ── setExitConfirmOpen ───────────────────────────────────────────────
       setExitConfirmOpen: (open) => set({ isExitConfirmOpen: open }),
@@ -132,6 +125,6 @@ export const useUiStore = create<UiStoreState>()(
         selectedMotivation: state.selectedMotivation,
         theme: state.theme,
       }),
-    }
-  )
+    },
+  ),
 );

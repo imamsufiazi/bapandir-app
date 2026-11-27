@@ -3,7 +3,10 @@
 import React from "react";
 import { motion } from "motion/react";
 
-interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"> {
+interface CardProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"
+> {
   interactive?: boolean;
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
@@ -37,7 +40,6 @@ export function Card({
     );
   }
 
-
   return (
     <div onClick={onClick} className={baseClasses} {...props}>
       {children}
@@ -45,7 +47,11 @@ export function Card({
   );
 }
 
-export function CardHeader({ children, className = "", ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function CardHeader({
+  children,
+  className = "",
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={`p-6 pb-3 flex flex-col space-y-1.5 ${className}`} {...props}>
       {children}
@@ -53,7 +59,11 @@ export function CardHeader({ children, className = "", ...props }: React.HTMLAtt
   );
 }
 
-export function CardTitle({ children, className = "", ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
+export function CardTitle({
+  children,
+  className = "",
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
       className={`text-lg font-bold leading-none tracking-tight text-gray-900 dark:text-amber-50 ${className}`}
@@ -64,7 +74,11 @@ export function CardTitle({ children, className = "", ...props }: React.HTMLAttr
   );
 }
 
-export function CardDescription({ children, className = "", ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+export function CardDescription({
+  children,
+  className = "",
+  ...props
+}: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p className={`text-xs text-gray-500 dark:text-gray-400 ${className}`} {...props}>
       {children}
@@ -72,8 +86,13 @@ export function CardDescription({ children, className = "", ...props }: React.HT
   );
 }
 
-export function CardContent({ children, className = "", ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  const hasPadding = className.includes("p-") || className.includes("pt-") || className.includes("py-");
+export function CardContent({
+  children,
+  className = "",
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const hasPadding =
+    className.includes("p-") || className.includes("pt-") || className.includes("py-");
   const basePadding = hasPadding ? "" : "p-6 pt-0";
   return (
     <div className={`${basePadding} ${className}`} {...props}>
@@ -82,9 +101,16 @@ export function CardContent({ children, className = "", ...props }: React.HTMLAt
   );
 }
 
-export function CardFooter({ children, className = "", ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function CardFooter({
+  children,
+  className = "",
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`p-6 pt-0 flex items-center border-t border-gray-50/50 dark:border-amber-950/10 mt-4 ${className}`} {...props}>
+    <div
+      className={`p-6 pt-0 flex items-center border-t border-gray-50/50 dark:border-amber-950/10 mt-4 ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );

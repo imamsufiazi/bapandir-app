@@ -8,7 +8,10 @@ export default async function HomePage() {
   const supabase = await createServerClient();
 
   // 1. Verifikasi sesi pengguna di server
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
   if (authError || !user) {
     redirect("/login");
   }

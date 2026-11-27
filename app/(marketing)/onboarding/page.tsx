@@ -31,13 +31,7 @@ export default function OnboardingPage() {
         {/* Dynamic Mascot Player based on current onboarding step */}
         <div className="w-full flex justify-center py-4">
           <MascotPlayer
-            state={
-              step === "carousel"
-                ? "welcome"
-                : step === "motivation"
-                ? "thinking"
-                : "happy"
-            }
+            state={step === "carousel" ? "welcome" : step === "motivation" ? "thinking" : "happy"}
             character={step === "motivation" ? "galuh" : "tuntung"}
             size="lg"
             className="transition-all duration-500 hover:scale-105"
@@ -46,9 +40,7 @@ export default function OnboardingPage() {
 
         {/* Multi-step Onboarding Container */}
         <div className="w-full flex-1 flex flex-col justify-center mt-2">
-          {step === "carousel" && (
-            <OnboardingCarousel onComplete={handleCarouselComplete} />
-          )}
+          {step === "carousel" && <OnboardingCarousel onComplete={handleCarouselComplete} />}
 
           {step === "motivation" && (
             <div className="w-full flex flex-col gap-6 animate-fadeIn">
@@ -81,7 +73,8 @@ export default function OnboardingPage() {
                   Akun Anda Siap Dibuat
                 </h2>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 px-3">
-                  Mari bergabung dengan komunitas Bapandir untuk melestarikan budaya dan mempererat komunikasi.
+                  Mari bergabung dengan komunitas Bapandir untuk melestarikan budaya dan mempererat
+                  komunikasi.
                 </p>
               </div>
 

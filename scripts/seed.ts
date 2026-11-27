@@ -17,7 +17,7 @@ async function main() {
 
   // 1. Clean up existing seed data to keep it idempotent
   console.log("🧹 [Seeder] Cleaning up existing MVP seed data (slug: banjar-untuk-pemula)...");
-  
+
   // Due to CASCADE deletion on public.courses, this clears units, lessons, questions, and lesson_vocabulary.
   const { error: courseCleanupError } = await supabase
     .from("courses")
@@ -33,7 +33,10 @@ async function main() {
     .delete()
     .in("code", ["first_lesson", "streak_7", "streak_30"]);
   if (achievementCleanupError) {
-    console.error("⚠️ [Seeder] Error during achievements cleanup:", achievementCleanupError.message);
+    console.error(
+      "⚠️ [Seeder] Error during achievements cleanup:",
+      achievementCleanupError.message,
+    );
   }
 
   console.log("✅ [Seeder] Cleanup complete.");
@@ -84,7 +87,7 @@ async function main() {
   if (unitsError) {
     throw new Error(`❌ Failed to create units: ${unitsError.message}`);
   }
-  
+
   // Sort by sort_order
   const sortedUnits = (units || []).sort((a, b) => a.sort_order - b.sort_order);
   console.log(`✅ [Seeder] Created ${sortedUnits.length} units.`);
@@ -141,12 +144,15 @@ async function main() {
       // A. Generate Vocabulary (F1-01)
       const topicString = `${targetUnit.title} - ${lessonDef.title}`;
       console.log(`   └─ Generating 5 AI vocabulary items for topic: "${topicString}"...`);
-      
+
       let vocabResponse;
       try {
         vocabResponse = await generateVocabulary(topicString, 5);
       } catch (err) {
-        console.error("   ❌ [Error generateVocabulary] Using fallback data generation:", (err as Error).message);
+        console.error(
+          "   ❌ [Error generateVocabulary] Using fallback data generation:",
+          (err as Error).message,
+        );
         throw err;
       }
 
@@ -157,7 +163,7 @@ async function main() {
       const insertedVocabRecords: Vocabulary[] = [];
       for (let i = 0; i < generatedVocabs.length; i++) {
         const v = generatedVocabs[i];
-        
+
         // Insert vocabulary
         const { data: vocabRec, error: vocabInsError } = await supabase
           .from("vocabulary")
@@ -186,19 +192,22 @@ async function main() {
         insertedVocabRecords.push(vocabRec);
 
         // Link to lesson_vocabulary
-        const { error: linkError } = await supabase
-          .from("lesson_vocabulary")
-          .insert({
-            lesson_id: lesson.id,
-            vocab_id: vocabRec.id,
-            sort_order: i + 1,
-          });
+        const { error: linkError } = await supabase.from("lesson_vocabulary").insert({
+          lesson_id: lesson.id,
+          vocab_id: vocabRec.id,
+          sort_order: i + 1,
+        });
 
         if (linkError) {
-          console.error(`   ❌ Failed to link vocabulary "${vocabRec.banjar}" to lesson:`, linkError.message);
+          console.error(
+            `   ❌ Failed to link vocabulary "${vocabRec.banjar}" to lesson:`,
+            linkError.message,
+          );
         }
       }
-      console.log(`   └─ Successfully inserted and linked ${insertedVocabRecords.length} vocabularies.`);
+      console.log(
+        `   └─ Successfully inserted and linked ${insertedVocabRecords.length} vocabularies.`,
+      );
 
       // C. Generate TTS for every Vocabulary (F1-02)
       console.log(`   └─ Generating TTS audio assets for inserted vocabulary items...`);
@@ -208,21 +217,29 @@ async function main() {
         try {
           const audioAsset = await createAudioForVocab(vocabRec.id, vocabRec.banjar);
           vocabAudioMap.set(vocabRec.id, audioAsset.id);
-          console.log(`      ├─ TTS created: "${vocabRec.banjar}" -> path: ${audioAsset.storage_path}`);
+          console.log(
+            `      ├─ TTS created: "${vocabRec.banjar}" -> path: ${audioAsset.storage_path}`,
+          );
         } catch (audioErr) {
-          console.error(`      ├─ ⚠️ Failed to generate TTS for "${vocabRec.banjar}":`, (audioErr as Error).message);
+          console.error(
+            `      ├─ ⚠️ Failed to generate TTS for "${vocabRec.banjar}":`,
+            (audioErr as Error).message,
+          );
         }
       }
 
       // D. Generate Questions (F1-03)
-      const vocabListStrings = insertedVocabRecords.map(v => v.banjar);
+      const vocabListStrings = insertedVocabRecords.map((v) => v.banjar);
       console.log(`   └─ Generating 4 AI questions based on: [${vocabListStrings.join(", ")}]...`);
-      
+
       let questionResponse;
       try {
         questionResponse = await generateQuestions(vocabListStrings, 4);
       } catch (qErr) {
-        console.error("   ❌ [Error generateQuestions] Seeding questions failed:", (qErr as Error).message);
+        console.error(
+          "   ❌ [Error generateQuestions] Seeding questions failed:",
+          (qErr as Error).message,
+        );
         continue;
       }
 
@@ -238,7 +255,7 @@ async function main() {
         let matchedAudioId: string | null = null;
 
         // Try to match question with our inserted vocabulary list
-        const matchingVocab = insertedVocabRecords.find(v => {
+        const matchingVocab = insertedVocabRecords.find((v) => {
           const qPromptLower = q.prompt.toLowerCase();
           const vBanjarLower = v.banjar.toLowerCase().replace(/[?.!]/g, "");
           const vIndoLower = v.indonesian.toLowerCase().replace(/[?.!]/g, "");
@@ -269,7 +286,8 @@ async function main() {
             source: "ai_gemini",
             validation_status: "ai_generated",
             ai_confidence: q.ai_confidence,
-            audio_id: (q.type === "listen_choose" || q.type === "multiple_choice") ? matchedAudioId : null,
+            audio_id:
+              q.type === "listen_choose" || q.type === "multiple_choice" ? matchedAudioId : null,
             sort_order: qIdx + 1,
           })
           .select()
@@ -283,9 +301,12 @@ async function main() {
         // 3. Insert Answer Options
         const optionsToInsert = q.answer_options.map((opt, index) => {
           // Attempt to find vocab_id for option label to prevent hallucination
-          const matchingOptVocab = insertedVocabRecords.find(v => 
-            v.banjar.toLowerCase().replace(/[?.!]/g, "") === opt.label.toLowerCase().replace(/[?.!]/g, "") ||
-            v.indonesian.toLowerCase().replace(/[?.!]/g, "") === opt.label.toLowerCase().replace(/[?.!]/g, "")
+          const matchingOptVocab = insertedVocabRecords.find(
+            (v) =>
+              v.banjar.toLowerCase().replace(/[?.!]/g, "") ===
+                opt.label.toLowerCase().replace(/[?.!]/g, "") ||
+              v.indonesian.toLowerCase().replace(/[?.!]/g, "") ===
+                opt.label.toLowerCase().replace(/[?.!]/g, ""),
           );
 
           return {
@@ -302,9 +323,14 @@ async function main() {
           .insert(optionsToInsert);
 
         if (optInsError) {
-          console.error(`   ❌ Failed to insert answer options for question #${newQuestion.id}:`, optInsError.message);
+          console.error(
+            `   ❌ Failed to insert answer options for question #${newQuestion.id}:`,
+            optInsError.message,
+          );
         } else {
-          console.log(`      ├─ Created ${q.type} question (Tested: ${matchingVocab ? matchingVocab.banjar : "unknown"}${q.type === "listen_choose" && matchedAudioId ? " + Voiced" : ""})`);
+          console.log(
+            `      ├─ Created ${q.type} question (Tested: ${matchingVocab ? matchingVocab.banjar : "unknown"}${q.type === "listen_choose" && matchedAudioId ? " + Voiced" : ""})`,
+          );
         }
       }
     }
@@ -339,9 +365,7 @@ async function main() {
     },
   ];
 
-  const { error: achError } = await supabase
-    .from("achievements")
-    .insert(achievementsData);
+  const { error: achError } = await supabase.from("achievements").insert(achievementsData);
 
   if (achError) {
     console.error("❌ [Seeder] Failed to seed achievements:", achError.message);

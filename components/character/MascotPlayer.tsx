@@ -2,7 +2,14 @@
 
 import React from "react";
 
-export type MascotState = "idle" | "welcome" | "thinking" | "happy" | "encourage" | "celebrate" | "sleepy";
+export type MascotState =
+  | "idle"
+  | "welcome"
+  | "thinking"
+  | "happy"
+  | "encourage"
+  | "celebrate"
+  | "sleepy";
 
 interface MascotPlayerProps {
   state?: MascotState;
@@ -41,10 +48,10 @@ export default function MascotPlayer({
           isHappy
             ? "bg-sasirangan-green"
             : isThinking
-            ? "bg-sasirangan-blue"
-            : isEncourage
-            ? "bg-sasirangan-purple"
-            : "bg-sasirangan-yellow"
+              ? "bg-sasirangan-blue"
+              : isEncourage
+                ? "bg-sasirangan-purple"
+                : "bg-sasirangan-yellow"
         }`}
       />
 
@@ -311,17 +318,11 @@ export default function MascotPlayer({
             />
 
             {/* Head & Neck */}
-            <path
-              d="M80,100 Q80,95 82,90 L118,90 Q120,95 120,100 Z"
-              fill="#eeded1"
-            />
+            <path d="M80,100 Q80,95 82,90 L118,90 Q120,95 120,100 Z" fill="#eeded1" />
             <circle cx="100" cy="72" r="30" fill="#eeded1" stroke="#8a6542" strokeWidth="3" />
 
             {/* Hair with traditional Banjar Kembang Melati / Frangipani decorative flower */}
-            <path
-              d="M70,68 C70,40 130,40 130,68 C130,55 70,55 70,68 Z"
-              fill="#423023"
-            />
+            <path d="M70,68 C70,40 130,40 130,68 C130,55 70,55 70,68 Z" fill="#423023" />
             {/* Flowers */}
             <circle cx="120" cy="50" r="8" fill="#e5a93b" />
             <circle cx="120" cy="50" r="3" fill="#fff" />
@@ -381,8 +382,20 @@ export default function MascotPlayer({
         <div className="absolute top-0 right-4 flex flex-col gap-1 items-center pointer-events-none">
           <svg width="24" height="24" viewBox="0 0 24 24" className="fill-sasirangan-blue/80">
             <circle cx="4" cy="20" r="2" className="bubble-dot" style={{ animationDelay: "0s" }} />
-            <circle cx="10" cy="14" r="3.5" className="bubble-dot" style={{ animationDelay: "0.3s" }} />
-            <circle cx="18" cy="6" r="5.5" className="bubble-dot" style={{ animationDelay: "0.6s" }} />
+            <circle
+              cx="10"
+              cy="14"
+              r="3.5"
+              className="bubble-dot"
+              style={{ animationDelay: "0.3s" }}
+            />
+            <circle
+              cx="18"
+              cy="6"
+              r="5.5"
+              className="bubble-dot"
+              style={{ animationDelay: "0.6s" }}
+            />
           </svg>
         </div>
       )}
