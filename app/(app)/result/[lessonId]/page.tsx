@@ -1,5 +1,5 @@
 import React from "react";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { createServerClient } from "@/lib/supabase/server";
 import { ResultClient } from "./ResultClient";
 
@@ -78,6 +78,8 @@ export default async function ResultPage({ params }: PageProps) {
 
     return <ResultClient lessonTitle={lesson.title} fallbackData={fallbackData} />;
   } catch (err) {
+    // Let Next.js control-flow errors (redirect/notFound) propagate instead of logging them.
+    unstable_rethrow(err);
     console.error("❌ ResultPage Server Side Processing Exception:", err);
     redirect("/home");
   }
